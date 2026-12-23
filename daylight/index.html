@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solar Merchants – Daylight sample</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1113);--bg2:light-dark(#f3f4f2,#171a1d);--ink:light-dark(#121314,#ecebe7);--mute:light-dark(#5b5f63,#a6a9ad);--line:light-dark(#e2e3e0,#2a2e33);--sky:light-dark(#1b58c9,#86b4ff);--onsky:light-dark(#ffffff,#0b1730);--serif:"Fraunces",Georgia,serif;--sans:"Inter Tight",system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.05;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(42px,6.4vw,76px);font-weight:300}
+h2{font-size:clamp(32px,4.2vw,52px);font-weight:300}
+h3{font-size:clamp(22px,2.2vw,28px)}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:600 15px var(--sans);text-decoration:none;border:1.5px solid currentColor;background:none;color:var(--ink);cursor:pointer}
+.btn.fill{background:var(--sky);border-color:var(--sky);color:var(--onsky)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.note{font-size:13px;color:var(--mute)}
+.ribbon{background:var(--ink);color:var(--bg);font-size:13px;text-align:center;padding:7px 16px}
+/* header */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:24px;height:72px}
+.mark{font:500 21px var(--serif);text-decoration:none;white-space:nowrap}
+.mark img{width:auto;height:44px;object-fit:contain}
+.lg-d{display:none}
+:root[data-theme=dark] .lg-l{display:none}:root[data-theme=dark] .lg-d{display:block}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .lg-l{display:none}:root:not([data-theme=light]) .lg-d{display:block}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+nav{display:flex;gap:26px;margin-left:auto}
+nav a{text-decoration:none;font-size:15px;color:var(--mute)}
+nav a:hover{color:var(--ink)}
+.bar .btn{min-height:42px}
+.menu{display:none;margin-left:auto;width:44px;height:44px;border:0;background:none;color:var(--ink);cursor:pointer}
+.menu svg{width:26px;height:26px}
+@media(max-width:1040px){
+ .menu{display:block}
+ nav{display:none;position:absolute;left:0;right:0;top:72px;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:8px clamp(16px,4vw,40px) 18px}
+ nav.open{display:flex}
+ nav a{font-size:18px;color:var(--ink);padding:12px 0;border-bottom:1px solid var(--line)}
+ .bar>.btn{display:none}
+}
+/* hero */
+.hero{padding:clamp(28px,5vw,64px) 0 clamp(40px,6vw,88px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,72px);align-items:end}
+.hero .lic{font-size:14px;color:var(--mute);margin-bottom:22px;display:flex;align-items:center;gap:10px}
+.hero .lic i{width:8px;height:8px;border-radius:50%;background:var(--sky);display:inline-block}
+.hero .lead{font-size:clamp(17px,1.5vw,19px);color:var(--mute);margin:24px 0 32px;max-width:34em}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.hero figure{margin:0;position:relative;aspect-ratio:4/5;max-height:78vh;border-radius:4px;overflow:hidden}
+figcaption{font-size:13px;color:var(--mute);margin-top:10px}
+.hero figcaption{position:absolute;left:0;bottom:0;margin:0;padding:40px 18px 14px;width:100%;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.55))}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.hero figure{aspect-ratio:4/4.4}}
+/* facts */
+.facts{border-block:1px solid var(--line)}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.facts div{padding:26px 20px 24px 0}
+.facts div+div{padding-left:20px;border-left:1px solid var(--line)}
+.facts b{display:block;font:300 clamp(30px,3.4vw,44px)/1 var(--serif)}
+.facts span{font-size:14px;color:var(--mute)}
+.facts .note{grid-column:1/-1;padding:0 0 14px;border:0}
+@media(max-width:720px){.facts .wrap{grid-template-columns:1fr 1fr}.facts div:nth-child(3){border-left:0;padding-left:0}.facts div:nth-child(n+3){border-top:1px solid var(--line)}}
+/* sections */
+section{padding:clamp(56px,8vw,112px) 0}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 64px;align-items:end;margin-bottom:clamp(32px,5vw,64px)}
+.head p{color:var(--mute);max-width:32em}
+@media(max-width:820px){.head{grid-template-columns:1fr}}
+.svc{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,5vw,72px);align-items:center;padding:clamp(28px,4vw,48px) 0;border-top:1px solid var(--line)}
+.svc:nth-child(even){grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.svc:nth-child(even) .pic{order:2}
+.svc .pic{aspect-ratio:3/2;overflow:hidden;border-radius:4px}
+.svc .pic img{transition:transform .8s ease}
+.svc:hover .pic img{transform:scale(1.03)}
+.svc h3{margin-bottom:14px}
+.svc p{color:var(--mute);margin-bottom:20px}
+.svc ul{margin:0 0 22px;padding:0;list-style:none;font-size:15px}
+.svc li{padding:7px 0;border-bottom:1px solid var(--line)}
+.more{font-weight:600;text-decoration:none;color:var(--sky);display:inline-flex;gap:8px;align-items:center;min-height:44px}
+@media(max-width:820px){.svc,.svc:nth-child(even){grid-template-columns:1fr}.svc:nth-child(even) .pic{order:0}}
+/* band */
+.band{position:relative;min-height:clamp(420px,70vh,700px);display:flex;align-items:flex-end;color:#fff;padding:0;max-width:1320px;margin:0 auto;overflow:hidden}
+@media(min-width:1360px){.band{border-radius:6px}}
+.band img{position:absolute;inset:0}
+.band::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.6))}
+.band .wrap{position:relative;z-index:1;width:100%;padding-bottom:clamp(32px,5vw,64px)}
+.band h2{max-width:15em}
+.band p{margin-top:14px;font-size:13px;opacity:.85}
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(10px,1.4vw,18px)}
+.gal figure{margin:0}
+.gal .ph{overflow:hidden;border-radius:4px;aspect-ratio:4/3}
+.g1{grid-column:span 7}.g1 .ph{aspect-ratio:16/10}
+.g2{grid-column:span 5}.g2 .ph{aspect-ratio:4/5}
+.g3{grid-column:span 4}.g4{grid-column:span 4}.g5{grid-column:span 4}
+.g6{grid-column:span 5}.g6 .ph{aspect-ratio:4/5}
+.g7{grid-column:span 7}.g7 .ph{aspect-ratio:16/10}
+@media(max-width:720px){.gal{grid-template-columns:1fr 1fr}.gal figure{grid-column:span 1}.g1,.g7{grid-column:1/-1}.gal .ph{aspect-ratio:4/5!important}.g1 .ph,.g7 .ph{aspect-ratio:4/3!important}}
+/* process */
+.alt{background:var(--bg2)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,56px);counter-reset:s;margin:0;padding:0;list-style:none}
+.steps li{border-top:2px solid var(--ink);padding-top:22px}
+.steps h3{margin-bottom:12px}
+.steps p{color:var(--mute)}
+.steps small{display:block;font-size:13px;color:var(--sky);font-weight:600;margin-bottom:12px}
+@media(max-width:820px){.steps{grid-template-columns:1fr}}
+/* incentives */
+.inc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
+.inc div{padding:26px 24px 26px 0}
+.inc div+div{padding-left:24px;border-left:1px solid var(--line)}
+.inc h3{font-size:22px;margin-bottom:10px}
+.inc p{color:var(--mute);font-size:15.5px}
+@media(max-width:820px){.inc{grid-template-columns:1fr}.inc div+div{border-left:0;padding-left:0;border-top:1px solid var(--line)}}
+.rev{margin-top:clamp(40px,6vw,72px);border:1.5px dashed var(--line);border-radius:6px;padding:28px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.rev p{color:var(--mute);max-width:40em}
+/* brands + faq */
+.brands{display:flex;flex-wrap:wrap;gap:10px 28px;margin:0;padding:22px 0 0;list-style:none;border-top:1px solid var(--line);font:400 clamp(18px,1.8vw,22px) var(--serif);color:var(--mute)}
+.faq{border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;align-items:center;min-height:64px;padding:16px 0;font:400 clamp(19px,1.8vw,22px)/1.3 var(--serif)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:300 28px var(--sans);color:var(--sky);flex:none;transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{color:var(--mute);padding:0 0 22px;max-width:46em}
+/* quote */
+.quote .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,88px)}
+.quote .lead{color:var(--mute);margin:20px 0 28px}
+.contact{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.contact li{padding:14px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.contact span{color:var(--mute);font-size:14px}
+.contact a{text-decoration:none;font-weight:600}
+form{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.f{display:flex;flex-direction:column;gap:6px}
+.f.full{grid-column:1/-1}
+label{font-size:14px;font-weight:600}
+input,select,textarea{font:16px var(--sans);color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:6px;padding:12px 14px;min-height:48px;width:100%}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--sky)}
+.err{font-size:13px;color:light-dark(#b3261e,#ff9a8f);min-height:1em}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;font-weight:400;color:var(--mute)}
+.chk input{width:22px;min-height:22px;height:22px;margin:1px 0 0;flex:none;accent-color:var(--sky)}
+.done{grid-column:1/-1;background:var(--bg2);border-radius:6px;padding:18px}
+@media(max-width:820px){.quote .wrap{grid-template-columns:1fr}}
+@media(max-width:520px){form{grid-template-columns:1fr}}
+/* footer */
+footer{border-top:1px solid var(--line);padding:48px 0 96px;font-size:14px;color:var(--mute)}
+footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:32px}
+footer .mark{color:var(--ink);font-size:24px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+footer a{text-decoration:none}
+footer a:hover{color:var(--ink)}
+footer .legal{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px}
+@media(max-width:720px){footer .wrap{grid-template-columns:1fr 1fr}footer .wrap>div:first-child{grid-column:1/-1}}
+.sticky{display:none}
+@media(max-width:720px){.sticky{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}}
+.fade{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
+.fade.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fade{opacity:1;transform:none;transition:none}.svc .pic img{transition:none}}
+</style>
+</head>
+<body>
+<p class="ribbon">Design sample for Solar Merchants, direction A: Daylight. This is not the live site, and the quote form sends nothing.</p>
+<header>
+ <div class="wrap bar">
+  <a class="mark" href="#top" aria-label="Solar Merchants home"><img class="lg-l" src="img/logo-light.webp" width="640" height="331" alt=""><img class="lg-d" src="img/logo-dark.webp" width="640" height="331" alt=""></a>
+  <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg></button>
+  <nav id="nav" aria-label="Main">
+   <a href="#homes">Homes</a><a href="#business">Business</a><a href="#apartments">Apartments</a><a href="#batteries">Batteries</a><a href="#work">Our work</a><a href="#rebates">Rebates</a><a href="#faq">FAQ</a>
+  </nav>
+  <a class="btn fill" href="#quote">Free quote</a>
+ </div>
+</header>
+<main id="top">
+<section class="hero">
+ <div class="wrap">
+  <div>
+   <p class="lic"><i aria-hidden="true"></i>Licensed solar and battery installer · Licence 316732C</p>
+   <h1>Power from your own roof.</h1>
+   <p class="lead">Solar panels, batteries and shared apartment solar, designed around your roof and your bill. Installed by our own accredited team, with every rebate you qualify for applied upfront.</p>
+   <div class="ctas"><a class="btn fill" href="#quote">Get a free quote</a><a class="btn" href="tel:1800849005">Call 1800 849 005</a></div>
+  </div>
+  <figure>
+   <img src="img/city-roof-s.webp" srcset="img/city-roof-s.webp 800w, img/city-roof.webp 810w" sizes="(max-width:820px) 100vw, 55vw" width="810" height="1080" alt="Rows of black solar panels on a flat metal roof with the city skyline under a blue sky" fetchpriority="high">
+   <figcaption>Inner-city rooftop array, installed by Solar Merchants</figcaption>
+  </figure>
+ </div>
+</section>
+<div class="facts">
+ <div class="wrap">
+  <div><b>3,000</b><span>systems installed</span></div>
+  <div><b>10 years</b><span>of experience</span></div>
+  <div><b>140</b><span>people on the team</span></div>
+  <div><b>25 years*</b><span>panel warranties from Tier 1 brands</span></div>
+  <p class="note">Figures as stated on solarmerchants.com.au today. *Warranties come from each manufacturer. To be confirmed with Solar Merchants before launch.</p>
+ </div>
+</div>
+
+<section>
+ <div class="wrap">
+  <div class="head"><h2>Solar for every kind of roof.</h2><p>From a family home to a warehouse, a strata building or a property off the grid. One team designs it, installs it and looks after it.</p></div>
+  <div class="svcs">
+   <article class="svc fade" id="homes">
+    <div class="pic"><img src="img/house-brick-s.webp" srcset="img/house-brick-s.webp 800w, img/house-brick.webp 1200w" sizes="(max-width:820px) 100vw, 58vw" alt="Brick single-storey home with a row of solar panels on a dark tile roof at sunset" loading="lazy"></div>
+    <div><h3>Home solar</h3><p>A system sized to how your household uses power, not a stock package. We look at your bills, your roof and your plans before we recommend anything.</p>
+     <ul><li>Tier 1 panels and inverters</li><li>Rebates applied on your written quote</li><li>Monitoring on your phone</li></ul>
+     <a class="more" href="#quote">Quote my home →</a></div>
+   </article>
+   <article class="svc fade" id="business">
+    <div class="pic"><img src="img/commercial-rail-s.webp" srcset="img/commercial-rail-s.webp 800w, img/commercial-rail.webp 1080w" sizes="(max-width:820px) 100vw, 42vw" alt="Large commercial rooftop with rows of solar panels beside a railway line" loading="lazy"></div>
+    <div><h3>Commercial solar</h3><p>Businesses use most of their power in daylight, which is when solar produces it. We design for your load, handle approvals and keep disruption to your site low.</p>
+     <ul><li>Warehouses, retail and offices</li><li>Asset finance options</li><li>Performance reporting</li></ul>
+     <a class="more" href="#quote">Talk to our commercial team →</a></div>
+   </article>
+   <article class="svc fade" id="apartments">
+    <div class="pic"><img src="img/strata-roof-s.webp" srcset="img/strata-roof-s.webp 800w, img/strata-roof.webp 1080w" sizes="(max-width:820px) 100vw, 58vw" alt="Solar panels across the flat roof of an apartment building with trees and city towers behind" loading="lazy"></div>
+    <div><h3>Apartment solar with SolShare</h3><p>One rooftop system, shared fairly between every apartment in the building. Solar Merchants installs Allume SolShare for owners' corporations and strata.</p>
+     <ul><li>Each unit gets its own share</li><li>Works with existing meters</li><li>Built for strata decisions</li></ul>
+     <a class="more" href="#quote">Ask about your building →</a></div>
+   </article>
+   <article class="svc fade" id="batteries">
+    <div class="pic"><img src="img/house-rural-s.webp" srcset="img/house-rural-s.webp 800w, img/house-rural.webp 1200w" sizes="(max-width:820px) 100vw, 42vw" alt="Long green corrugated rural building with a full row of solar panels, tall gum trees behind" loading="lazy"></div>
+    <div><h3>Batteries and off-grid</h3><p>Store the sun you make during the day and use it at night, or run a property without a grid connection at all. Hybrid systems give you backup when the power goes out.</p>
+     <ul><li>Tesla, BYD, sonnen and more</li><li>Hybrid and fully off-grid</li><li>Battery program guidance</li></ul>
+     <a class="more" href="#quote">Add a battery →</a></div>
+   </article>
+   <article class="svc fade" id="service">
+    <div class="pic"><img src="img/inverter-s.webp" srcset="img/inverter-s.webp 800w, img/inverter.webp 1200w" sizes="(max-width:820px) 100vw, 58vw" alt="Red SMA Sunny Boy inverter mounted on a rendered wall with isolator below" loading="lazy" style="object-position:50% 30%"></div>
+    <div><h3>Maintenance and repairs</h3><p>We service systems we installed and systems we didn't. Inverter replacements, panel cleaning, performance checks and upgrades for older arrays.</p>
+     <ul><li>Fault finding and repairs</li><li>Inverter replacement</li><li>Health checks</li></ul>
+     <a class="more" href="#quote">Book a check →</a></div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="band" aria-label="Featured install">
+ <img src="img/terracotta.webp" srcset="img/terracotta-s.webp 800w, img/terracotta.webp 1200w" sizes="100vw" alt="Solar panels on a terracotta tile roof looking down over a suburban back garden with banana palms" loading="lazy">
+ <div class="wrap"><h2>No two roofs are the same, so no two designs are either.</h2><p>Residential install on a terracotta tile roof.</p></div>
+</section>
+
+<section id="work">
+ <div class="wrap">
+  <div class="head"><h2>Recent work, photographed on the job.</h2><p>Working photos from Solar Merchants installs. Homes, apartment buildings and commercial roofs.</p></div>
+  <div class="gal">
+   <figure class="g1 fade"><div class="ph"><img src="img/tile-sky-s.webp" srcset="img/tile-sky-s.webp 800w, img/tile-sky.webp 1200w" sizes="(max-width:720px) 100vw, 58vw" alt="Two rows of panels on a grey tile roof under a clear sky" loading="lazy"></div><figcaption>Family home, tile roof</figcaption></figure>
+   <figure class="g2 fade"><div class="ph"><img src="img/city-roof-2-s.webp" alt="Panels covering an apartment roof with city towers on the horizon" loading="lazy"></div><figcaption>Apartment building, metal roof</figcaption></figure>
+   <figure class="g3 fade"><div class="ph"><img src="img/apartment-roof-s.webp" alt="Six panels on a pale metal roof between apartment blocks" loading="lazy"></div><figcaption>Townhouse block</figcaption></figure>
+   <figure class="g4 fade"><div class="ph"><img src="img/solshare-plant-s.webp" alt="SolShare units, inverters and switchgear neatly mounted on a block wall in a car park" loading="lazy"></div><figcaption>SolShare plant room</figcaption></figure>
+   <figure class="g5 fade"><div class="ph"><img src="img/two-storey-s.webp" alt="Two-storey brick home with black panels on its tiled roof among tall trees" loading="lazy"></div><figcaption>Two-storey home</figcaption></figure>
+   <figure class="g6 fade"><div class="ph"><img src="img/grey-tile-s.webp" alt="Close view of panels on a charcoal tile roof with green hills behind" loading="lazy"></div><figcaption>Hillside home</figcaption></figure>
+   <figure class="g7 fade"><div class="ph"><img src="img/commercial-rail-s.webp" srcset="img/commercial-rail-s.webp 800w, img/commercial-rail.webp 1080w" sizes="(max-width:720px) 100vw, 58vw" alt="Wide commercial roof covered in panel rows beside a train line" loading="lazy"></div><figcaption>Commercial roof</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section class="alt">
+ <div class="wrap">
+  <div class="head"><h2>Three steps to your own power.</h2><p>We handle the paperwork, approvals and grid connection, so your part stays short.</p></div>
+  <ol class="steps">
+   <li><small>Week one</small><h3>Talk to us</h3><p>Send your bill or call. We look at your usage and your roof, then give you a fixed, itemised written quote.</p></li>
+   <li><small>Approval to install day</small><h3>We do the work</h3><p>Design, rebate paperwork, network approval and installation by Clean Energy Council accredited installers.</p></li>
+   <li><small>From switch-on</small><h3>Use your own power</h3><p>Your system goes live with monitoring set up, and our after-sales team looks after warranties and servicing.</p></li>
+  </ol>
+  <p class="note" style="margin-top:20px">Timings are sample text; real timelines depend on approvals and are set in each quote.</p>
+ </div>
+</section>
+
+<section id="rebates">
+ <div class="wrap">
+  <div class="head"><h2>Rebates, applied for you.</h2><p>Incentives change often and depend on where you live and when you install. We check what you qualify for and show it on your quote.</p></div>
+  <div class="inc">
+   <div><h3>Federal solar discount</h3><p>Small-scale technology certificates take an upfront amount off rooftop solar. The discount steps down each year until 2030.</p></div>
+   <div><h3>Cheaper Home Batteries</h3><p>The federal battery program reduces the cost of an eligible home battery installed with solar.</p></div>
+   <div><h3>State programs</h3><p>Victoria's Solar Homes program and other state schemes can add to the federal discount for eligible households.</p></div>
+  </div>
+  <h3 style="margin:clamp(40px,6vw,72px) 0 6px">Brands we install</h3>
+  <p class="note" style="margin-bottom:16px">Tier 1 panels, inverters and batteries. Warranties come from each manufacturer.</p>
+  <ul class="brands"><li>Tesla Powerwall</li><li>BYD</li><li>sonnen</li><li>Enphase</li><li>Fronius</li><li>SMA</li><li>SolarEdge</li><li>Trina Solar</li><li>Q CELLS</li><li>Jinko</li><li>LONGi</li><li>Allume SolShare</li></ul>
+  <div class="rev"><p><strong>Google reviews go here.</strong> On the live site this block shows Solar Merchants' real Google rating and recent reviews, pulled from their Business Profile. Nothing here is a real review.</p><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Solar+Merchants+Australia" rel="noopener noreferrer" target="_blank">See reviews on Google</a></div>
+ </div>
+</section>
+
+<section id="faq">
+ <div class="wrap">
+  <div class="head"><h2>Questions we hear every week.</h2><p>Straight answers. For anything about your own roof, a free quote is the quickest way to know.</p></div>
+  <div class="faq">
+   <details><summary>How much can solar save on my bill?</summary><p>It depends on your usage, tariff, roof and system size. A system matched to your daytime use can cut a large share of your bill, and a battery lets you use more of your own solar at night. Send us a recent bill and we'll give you real numbers in writing.</p></details>
+   <details><summary>Is solar still worth it with incentives stepping down?</summary><p>Yes. The federal discount still applies until 2030, though it gets smaller each year, and power prices keep the savings case strong. We confirm the current incentive on your written quote.</p></details>
+   <details><summary>How long does installation take?</summary><p>A typical home is installed on site in a day or two once approvals are in place. Commercial and off-grid projects take longer and are scheduled with you.</p></details>
+   <details><summary>Can you service a system someone else installed?</summary><p>Yes. We repair, upgrade and maintain systems from other installers, including inverter replacement, panel cleaning, performance checks and monitoring.</p></details>
+   <details><summary>Do you install solar for apartment buildings?</summary><p>Yes. We install Allume SolShare, which shares one rooftop system between apartments so each unit gets its own portion of the solar.</p></details>
+  </div>
+ </div>
+</section>
+
+<section class="quote alt" id="quote">
+ <div class="wrap">
+  <div>
+   <h2>Get a free quote.</h2>
+   <p class="lead">Tell us a little about your property. A real person replies, usually the same business day, with no obligation.</p>
+   <ul class="contact">
+    <li><span>Free call, 24 hours</span><a href="tel:1800849005">1800 849 005</a></li>
+    <li><span>Office</span><a href="tel:0286770256">02 8677 0256</a></li>
+    <li><span>Mobile</span><a href="tel:+61433159653">04 3315 9653</a></li>
+    <li><span>Email</span><a href="mailto:info@solarmerchants.com.au">info@solarmerchants.com.au</a></li>
+   </ul>
+  </div>
+  <form id="qf" novalidate>
+   <div class="f"><label for="q-name">Full name</label><input id="q-name" name="name" autocomplete="name" maxlength="80" required><span class="err" data-for="q-name"></span></div>
+   <div class="f"><label for="q-phone">Phone</label><input id="q-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" required><span class="err" data-for="q-phone"></span></div>
+   <div class="f"><label for="q-email">Email</label><input id="q-email" name="email" type="email" autocomplete="email" maxlength="254" required><span class="err" data-for="q-email"></span></div>
+   <div class="f"><label for="q-pc">Postcode</label><input id="q-pc" name="postcode" inputmode="numeric" autocomplete="postal-code" maxlength="4" required><span class="err" data-for="q-pc"></span></div>
+   <div class="f full"><label for="q-type">I'm interested in</label><select id="q-type" name="interest"><option>Home solar</option><option>Solar and a battery</option><option>A battery for existing solar</option><option>Commercial solar</option><option>Apartment solar (SolShare)</option><option>Off-grid or hybrid</option><option>Maintenance or repairs</option></select></div>
+   <div class="f full"><label for="q-msg">Anything else? <span class="note">(optional)</span></label><textarea id="q-msg" name="message" maxlength="1000" placeholder="Roof type, shading, timing, your average bill"></textarea></div>
+   <label class="chk full f" for="q-ok"><input id="q-ok" type="checkbox" required><span>I agree to Solar Merchants contacting me about this enquiry.</span></label>
+   <span class="err full" data-for="q-ok" style="grid-column:1/-1"></span>
+   <div class="full f"><button class="btn fill" type="submit">Send my enquiry</button></div>
+   <p class="done" id="qdone" role="status" hidden></p>
+  </form>
+ </div>
+</section>
+</main>
+<footer>
+ <div class="wrap">
+  <div><a class="mark" href="#top" aria-label="Solar Merchants home"><img class="lg-l" src="img/logo-light.webp" width="640" height="331" alt="" loading="lazy" style="height:64px"><img class="lg-d" src="img/logo-dark.webp" width="640" height="331" alt="" loading="lazy" style="height:64px"></a><p style="margin-top:12px">The Best Under The Sun. Australian solar, battery and energy storage. Contractor licence 316732C.</p></div>
+  <div><ul><li><a href="#homes">Home solar</a></li><li><a href="#business">Commercial</a></li><li><a href="#apartments">Apartments</a></li><li><a href="#batteries">Batteries</a></li><li><a href="#service">Maintenance</a></li></ul></div>
+  <div><ul><li><a href="https://www.facebook.com/solarmerchants/" rel="noopener noreferrer" target="_blank">Facebook</a></li><li><a href="https://www.instagram.com/solarmerchants/" rel="noopener noreferrer" target="_blank">Instagram</a></li><li><a href="https://solarmerchants.com.au/" rel="noopener noreferrer" target="_blank">solarmerchants.com.au</a></li></ul></div>
+  <p class="legal">© <span id="yr">2026</span> Solar Merchants. Design sample only. Savings and incentives vary by site, usage and install date.</p>
+ </div>
+</footer>
+<div class="sticky"><a class="btn" href="tel:1800849005">Call</a><a class="btn fill" href="#quote">Free quote</a></div>
+<script>
+{
+ const menu=document.getElementById('menu'),nav=document.getElementById('nav');
+ menu.addEventListener('click',()=>{const o=nav.classList.toggle('open');menu.setAttribute('aria-expanded',o);menu.setAttribute('aria-label',o?'Close menu':'Open menu')});
+ nav.addEventListener('click',e=>{if(e.target.closest('a')){nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}});
+ document.getElementById('yr').textContent=new Date().getFullYear();
+ const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'}):null;
+ document.querySelectorAll('.fade').forEach(el=>io?io.observe(el):el.classList.add('in'));
+ const f=document.getElementById('qf'),done=document.getElementById('qdone');
+ const rules={'q-name':v=>v.trim().length>=2||'Please enter your name.','q-phone':v=>/^[+\d][\d\s()-]{7,18}$/.test(v.trim())||'Please enter a valid phone number.','q-email':v=>/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}$/.test(v.trim())||'Please enter a valid email.','q-pc':v=>/^\d{4}$/.test(v.trim())||'Australian postcodes have 4 digits.'};
+ const check=id=>{const el=document.getElementById(id),out=f.querySelector(`[data-for="${id}"]`);const r=id==='q-ok'?(el.checked||'Please tick to agree.'):rules[id](el.value);const ok=r===true;out.textContent=ok?'':r;el.setAttribute('aria-invalid',!ok);return ok};
+ Object.keys(rules).forEach(id=>document.getElementById(id).addEventListener('blur',()=>check(id)));
+ f.addEventListener('submit',e=>{e.preventDefault();const ids=[...Object.keys(rules),'q-ok'];const bad=ids.filter(id=>!check(id));if(bad.length){document.getElementById(bad[0]).focus();return}
+  done.textContent='Thanks, '+document.getElementById('q-name').value.trim().split(/\s+/)[0]+'. This is a design sample, so nothing was sent. On the live site your enquiry goes straight to the Solar Merchants team.';done.hidden=false;f.reset()});
+}
+</script>
+</body>
+</html>
