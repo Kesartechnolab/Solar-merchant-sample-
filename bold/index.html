@@ -179,6 +179,16 @@ footer .legal{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px
 .sticky{display:none}
 @media(max-width:720px){.sticky{display:grid;grid-template-columns:1fr 1.5fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}.sticky .btn{min-height:48px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero>img,.tick div{animation:none;transform:none}.panel .ph img{transition:none}}
+/* responsive polish, Dec 23 */
+.hero::after{background:linear-gradient(90deg,rgba(5,10,30,.5) 0%,rgba(5,10,30,0) 62%),linear-gradient(180deg,rgba(5,10,30,.15) 0%,rgba(5,10,30,.05) 35%,rgba(5,10,30,.8) 100%)}
+.rail{scrollbar-width:none}.rail::-webkit-scrollbar{display:none}
+.lines a{overflow-wrap:anywhere}
+footer ul{gap:2px}
+footer ul a{display:inline-block;padding:8px 0}
+@media(max-width:860px){.hero::after{background:linear-gradient(180deg,rgba(5,10,30,.3) 0%,rgba(5,10,30,.55) 38%,rgba(5,10,30,.9) 100%)}}
+@media(max-width:720px){.stats{gap:18px}.stats>div{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;border-bottom:1px solid rgba(255,255,255,.22);padding-bottom:16px}.stats b{font-size:clamp(46px,14vw,72px)}.stats span{margin-top:0}}
+@media(max-width:600px){.hero h1{font-size:clamp(46px,13.5vw,72px)}}
+@media(max-width:520px){form .btn{width:100%}.ctas .btn{flex:1 1 auto}}
 </style>
 </head>
 <body>

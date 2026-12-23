@@ -165,6 +165,16 @@ footer .legal{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px
 .fade{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
 .fade.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fade{opacity:1;transform:none;transition:none}.svc .pic img{transition:none}}
+/* responsive polish, Dec 23 */
+.facts .wrap{padding:0 clamp(16px,4vw,40px)}
+.f.chk{flex-direction:row;align-items:flex-start}
+.fade{transform:translateY(12px);transition-duration:.55s}
+.contact a{overflow-wrap:anywhere;text-align:right}
+footer ul{gap:2px}
+footer ul a{display:inline-block;padding:8px 0}
+@media(min-width:821px){.hero .wrap{align-items:center}.hero figure{width:100%;aspect-ratio:auto;height:min(74vh,680px);min-height:440px}}
+@media(max-width:820px){.hero figure{aspect-ratio:4/3.3;max-height:none}.hero .lead{margin:20px 0 28px}}
+@media(max-width:520px){form .btn{width:100%}.ctas .btn{flex:1 1 auto}.facts div{padding-right:12px}.facts b{font-size:clamp(28px,8.5vw,36px)}}
 </style>
 </head>
 <body>
