@@ -175,7 +175,8 @@ footer .legal a{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:420px){footer .wrap{grid-template-columns:1fr}}
 .crumbs ol{list-style:none;margin:0 0 20px;padding:0;display:flex;flex-wrap:wrap;gap:4px 0;font-size:14px;color:var(--mute)}
 .crumbs li+li::before{content:"/";margin:0 10px;opacity:.6}
-.crumbs a{text-decoration:none;display:inline-block;padding:4px 0}
+.crumbs li{padding:4px 0}
+.crumbs a{text-decoration:none}
 .crumbs a:hover{color:var(--ink)}
 .pg-hero{padding:clamp(24px,4vw,56px) 0 clamp(40px,5vw,72px);border-bottom:1px solid var(--line)}
 .pg-hero .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(28px,5vw,72px);align-items:center}
@@ -283,3 +284,5 @@ ul.chips li{border:1.5px solid var(--line);border-radius:999px;padding:10px 18px
 .inner .contact b{font-weight:600;text-align:right;overflow-wrap:anywhere}
 .inner .contact b a{text-decoration:none}
 .inner .quote h2{font-size:clamp(28px,3.4vw,42px)}
+.split figure.ph{margin:0}
+.quote-ph p{margin:6px 0 0}
