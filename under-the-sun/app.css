@@ -368,14 +368,17 @@ button,input,select{font:inherit;color:inherit}
 .arcnav li:nth-child(1){left:6.25%;bottom:12.5px}.arcnav li:nth-child(2){left:18.75%;bottom:35.6px}.arcnav li:nth-child(3){left:31.25%;bottom:53.2px}.arcnav li:nth-child(4){left:43.75%;bottom:62.8px}.arcnav li:nth-child(5){left:56.25%;bottom:62.8px}.arcnav li:nth-child(6){left:68.75%;bottom:53.2px}.arcnav li:nth-child(7){left:81.25%;bottom:35.6px}.arcnav li:nth-child(8){left:93.75%;bottom:12.5px}
 
 .sec{padding:clamp(60px,7vw,112px) var(--gut)}
+/* Two white sections in a row share one gap, not two */
+.sec:not(.tint):not(.black)+.sec:not(.tint):not(.black){padding-top:0}
 .sec h2{font-size:clamp(29px,3.2vw,48px)}
 .sec h3{margin-bottom:8px}
 .sec-h p{margin-top:14px;font-size:18px;color:var(--soft);max-width:38em}
 .sec-h+*{margin-top:clamp(24px,3vw,44px)}
 .sec .fine{color:var(--soft);margin-top:20px;max-width:52em}
 .tint{background:var(--sky)}
-.side{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:20px clamp(32px,6vw,104px);align-items:start}
+.side{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:0 clamp(32px,6vw,104px);align-items:start}
 .side>*{grid-column:2}
+.side>*+*{margin-top:20px}
 .side>.sec-h{grid-column:1;grid-row:1/9}
 .side>.sec-h+*{margin-top:0}
 .narrow{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:14px clamp(32px,6vw,104px)}
@@ -405,6 +408,8 @@ button,input,select{font:inherit;color:inherit}
 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:32px clamp(28px,4vw,64px)}
 .three h3{font-size:24px}
 .nums{display:flex;flex-wrap:wrap;gap:18px clamp(28px,4vw,64px);margin-top:28px}
+.duo .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 24px}
+.duo .nums b{font-size:clamp(22px,2vw,32px)}
 .nums li{max-width:13em;color:var(--soft);line-height:1.4}
 .nums b{display:block;font-size:clamp(28px,2.8vw,42px);font-weight:740;font-stretch:112%;letter-spacing:-.02em;line-height:1.1;color:var(--ink)}
 .count{counter-reset:n}
@@ -430,6 +435,12 @@ button,input,select{font:inherit;color:inherit}
 .pair-links a:hover b{text-decoration-color:var(--ink)}
 
 /* Services: five bands, morning to night */
+/* One sky from sunrise to night: each row starts in the colour the last one ended */
+.bands .t-dawn{background:linear-gradient(#f3cd9c,#d5dde2)}
+.bands .t-morning{background:linear-gradient(#d5dde2,#9ccaf5)}
+.bands .t-noon{background:linear-gradient(#9ccaf5,#5fa2ec)}
+.bands .t-dusk{background:linear-gradient(#5fa2ec,#4d5283 26%,#7d4458)}
+.bands .t-night{background:linear-gradient(#7d4458,#1c2247 30%,#0b2148)}
 .bands li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,46%);align-items:stretch;min-height:clamp(260px,25vw,430px)}
 .bands li>div{padding:clamp(28px,4vw,64px) var(--gut);align-self:center}
 .bands img{width:100%;height:100%;max-height:480px;object-fit:cover}
@@ -484,7 +495,8 @@ button,input,select{font:inherit;color:inherit}
 .sizes dl div{padding:9px 0;border-top:1px solid var(--rule)}
 .sizes dt{font-size:14px;color:var(--soft)}
 .sizes dd{font-weight:600}
-.mini{display:grid;gap:3px;grid-template-columns:repeat(6,1fr);background:#3b4148;padding:12px;border-radius:3px}
+/* One tile per real panel, so the four sizes compare at a glance */
+.mini{display:grid;gap:2px;grid-template-columns:repeat(9,1fr);background:#3b4148;padding:10px;border-radius:3px}
 .mini i{aspect-ratio:.62;background:#101a2b;border:1px solid #64748d}
 .m1{grid-template-columns:repeat(5,1fr)}
 .add{margin-top:22px;padding-top:16px;border-top:2px solid var(--bottle)}
