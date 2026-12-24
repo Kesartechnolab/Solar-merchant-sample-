@@ -37,7 +37,7 @@
     }
   })();
 
-  var SKY = { dawn: [129, 165, 207], noon: [70, 144, 231], dusk: [88, 92, 131], night: [1, 17, 43] };
+  var SKY = { dawn: [129, 165, 207], noon: [70, 144, 231], dusk: [66, 69, 98], night: [1, 17, 43] };
   var KEYS = [[5.5, 'dawn'], [6.5, 'dawn'], [8.75, 'noon'], [16.25, 'noon'], [18.25, 'dusk'], [19, 'dusk'], [20.25, 'night'], [22, 'night']];
   var scene = $('scene'), arc = $('arc'), hour = $('hour'), pics = {};
   all('.photos img').forEach(function (im) { pics[im.dataset.k] = im; });
