@@ -200,8 +200,8 @@
   function el(tag, text, cls) { var n = document.createElement(tag); if (text) n.textContent = text; if (cls) n.className = cls; return n; }
   live.forEach(function (p, i) {
     var c = el('div', '', 'col' + (i ? '' : ' on')), b = el('b'), bar = el('i');
-    if (i > 3 && i < live.length - 1) b.hidden = true;
-    if (i === 1 || i === 2) b.className = 'm-hide';
+    if (i > 1 && i < live.length - 1) b.hidden = true;
+    if (i === 1) b.className = 'm-hide';
     c.appendChild(b); c.appendChild(bar); chart.appendChild(c);
     var tr = el('tr'), th = el('th', p[2]), td = el('td'); th.scope = 'row'; tr.appendChild(th); tr.appendChild(td); body.appendChild(tr);
     var show = function () { tip.textContent = p[2] + ': about ' + money(rebate(+kwh.value, p)); };
