@@ -616,6 +616,7 @@ dialog::backdrop{background:rgb(4 20 15/.86)}
 dialog img{display:block;max-width:100%;width:auto;margin:0 auto;max-height:calc(94vh - 96px);object-fit:contain}
 .v-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px 18px}
 .v-bar p{flex:1 1 200px}.v-bar .btn-line{color:#fff}.v-bar .btn{min-height:46px;padding:8px 18px}
+@media(max-width:600px){.v-bar p{flex-basis:100%}.v-bar .btn{flex:1 1 auto;padding:8px 10px}}
 dialog :focus-visible{outline-color:#fff}
 
 /* Updates */
