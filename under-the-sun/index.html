@@ -7,6 +7,7 @@
 <meta name="description" content="Design sample for Solar Merchants. Not the live site. The quote form sends nothing.">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0f3b2e">
+<link rel="icon" href="img/icon.png" type="image/png">
 <link rel="preload" href="font/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="app.css">
 <script src="app.js" defer></script>
@@ -102,7 +103,7 @@
     </form>
   </div>
   <div class="size-show">
-    <div class="roof" aria-hidden="true"><div class="array" id="array"></div></div>
+    <div class="roof-wrap" aria-hidden="true"><div class="roof"><div class="array" id="array"></div></div></div>
     <div class="result" aria-live="polite">
       <p class="kw"><b id="r-kw">10.36 kW</b> <span id="r-n">28 panels</span></p>
       <p id="r-kit">Trina 370 W panels with a Fronius Primo 8.2 kW inverter, plus a 13.5 kWh battery.</p>
@@ -121,23 +122,27 @@
 
 <!-- Battery + rebate steps -->
 <section class="battery" id="battery" aria-labelledby="bat-h">
-  <figure class="bat-pic"><img src="img/battery-dusk-s.webp" srcset="img/battery-dusk-s.webp 860w, img/battery-dusk.webp 1600w" sizes="(max-width:960px) 100vw, 44vw" width="1600" height="892" loading="lazy" decoding="async" alt="Illustration of a white home battery and inverter on a dark weatherboard wall beside a lit kitchen window at dusk"></figure>
+  <figure class="bat-pic"><img src="img/battery-dusk-s.webp" srcset="img/battery-dusk-s.webp 860w, img/battery-dusk.webp 1600w" sizes="100vw" width="1600" height="892" loading="lazy" decoding="async" alt="Illustration of a white home battery and inverter on a dark weatherboard wall beside a lit kitchen window at dusk"></figure>
   <div class="bat-body">
-    <h2 id="bat-h">The battery rebate steps down. Here is every step.</h2>
-    <p>The federal discount is set by the day your battery is installed, not the day you ask. Choose a size to see what each date is worth.</p>
-    <div class="field bat-field">
-      <label for="kwh">Usable battery size <output id="kwh-out" for="kwh">13.5 kWh</output></label>
-      <input id="kwh" type="range" min="5" max="40" step="0.5" value="13.5">
+    <div class="bat-ask">
+      <h2 id="bat-h">The battery rebate steps down. Here is every step.</h2>
+      <p>The federal discount is set by the day your battery is installed, not the day you ask. Choose a size to see what each date is worth.</p>
+      <div class="field bat-field">
+        <label for="kwh">Usable battery size <output id="kwh-out" for="kwh">13.5 kWh</output></label>
+        <input id="kwh" type="range" min="5" max="40" step="0.5" value="13.5">
+      </div>
+      <p class="brands"><b>Batteries we install:</b> Tesla Powerwall, BYD Battery-Box, sonnenBatterie, Enphase and AlphaESS.</p>
     </div>
-    <p class="bat-sum" id="bat-sum" aria-live="polite"></p>
-    <div class="steps-chart" id="chart" role="img" aria-label="Column chart of the estimated federal battery discount by installation date. The same figures are in the table below."></div>
-    <p class="tip" id="chart-tip" aria-hidden="true"></p>
-    <details class="how">
-      <summary>See the figures as a table</summary>
-      <table id="chart-table"><caption class="vh">Estimated federal battery discount by installation date</caption><thead><tr><th scope="col">Installed</th><th scope="col">Estimated discount</th></tr></thead><tbody></tbody></table>
-    </details>
-    <p class="fine">Estimates at $38 a certificate, from the federal Cheaper Home Batteries Program page updated 15 December 2026. Steps from 1 March 2027 are announced and still need regulations to be made. The program ends on 31 December 2029.</p>
-    <p class="brands"><b>Batteries we install:</b> Tesla Powerwall, BYD Battery-Box, sonnenBatterie, Enphase and AlphaESS.</p>
+    <div class="bat-show">
+      <p class="bat-sum" id="bat-sum" aria-live="polite"></p>
+      <div class="steps-chart" id="chart" role="img" aria-label="Column chart of the estimated federal battery discount by installation date. The same figures are in the table below."></div>
+      <p class="tip" id="chart-tip" aria-hidden="true"></p>
+      <details class="how">
+        <summary>See the figures as a table</summary>
+        <table id="chart-table"><caption class="vh">Estimated federal battery discount by installation date</caption><thead><tr><th scope="col">Installed</th><th scope="col">Estimated discount</th></tr></thead><tbody></tbody></table>
+      </details>
+      <p class="fine">Estimates at $38 a certificate, from the federal Cheaper Home Batteries Program page updated 15 December 2026. Steps from 1 March 2027 are announced and still need regulations to be made. The program ends on 31 December 2029.</p>
+    </div>
   </div>
 </section>
 
@@ -176,8 +181,8 @@
 <!-- Real work -->
 <section class="work" id="work" aria-labelledby="work-h">
   <div class="work-head">
-    <h2 id="work-h">Real roofs, photographed by the crew.</h2>
-    <p>Every picture in this section is a Solar Merchants job.</p>
+    <h2 id="work-h">Real roofs, from real jobs.</h2>
+    <p>Photos from Solar Merchants’ own installations, not stock.</p>
   </div>
   <div class="work-grid">
     <figure class="w-a"><img src="img/house-brick.webp" srcset="img/house-brick-s.webp 800w, img/house-brick.webp 1200w" sizes="(max-width:760px) 100vw, 50vw" width="1200" height="900" loading="lazy" decoding="async" alt="Brick family home with solar panels along the ridge of its tile roof"><figcaption>Brick home, tile roof</figcaption></figure>

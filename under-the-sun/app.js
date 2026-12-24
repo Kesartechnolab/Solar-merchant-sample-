@@ -123,10 +123,10 @@
 
   /* ---------- Size planner (package list from the current site, savings are samples) ---------- */
   var KITS = [
-    { kw: 6.65, n: 18, cols: 9, w: '46%', kit: 'Trina 370 W panels with a Fronius Primo 5 kW inverter', upto: 15 },
-    { kw: 10.36, n: 28, cols: 14, w: '66%', kit: 'Trina 370 W panels with a Fronius Primo 8.2 kW inverter', upto: 26 },
-    { kw: 13.32, n: 36, cols: 12, w: '54%', kit: 'Trina 370 W panels with a Fronius Primo 10 kW inverter', upto: 40 },
-    { kw: 19.98, n: 54, cols: 18, w: '74%', kit: 'Trina 370 W panels with a Fronius Symo 15 kW inverter', upto: Infinity }
+    { kw: 6.65, n: 18, cols: 9, w: '62%', kit: 'Trina 370 W panels with a Fronius Primo 5 kW inverter', upto: 15 },
+    { kw: 10.36, n: 28, cols: 14, w: '78%', kit: 'Trina 370 W panels with a Fronius Primo 8.2 kW inverter', upto: 26 },
+    { kw: 13.32, n: 36, cols: 12, w: '64%', kit: 'Trina 370 W panels with a Fronius Primo 10 kW inverter', upto: 40 },
+    { kw: 19.98, n: 54, cols: 18, w: '80%', kit: 'Trina 370 W panels with a Fronius Symo 15 kW inverter', upto: Infinity }
   ];
   var YIELD = { syd: 3.9, mel: 3.6 };
   var planner = $('planner'), bill = $('bill'), array = $('array'), touchedPlan = false, plan = null;
