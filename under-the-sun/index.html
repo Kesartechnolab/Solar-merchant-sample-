@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solar Merchants: solar panels and home batteries (design sample)</title>
+<meta name="description" content="Design sample for Solar Merchants. Not the live site. The quote form sends nothing.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0f3b2e">
+<link rel="preload" href="font/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<p class="ribbon">Design sample by Kesar Technolab. This is not the live Solar Merchants site, and nothing you enter is sent.</p>
+
+<header class="top">
+  <a class="logo" href="#main" aria-label="Solar Merchants, top of page"><img src="img/logo-light.webp" width="640" height="331" alt="Solar Merchants"></a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" class="nav" aria-label="Main">
+    <a href="#size">Size a system</a>
+    <a href="#battery">Battery rebate</a>
+    <a href="#roofs">What we install</a>
+    <a href="#work">Our work</a>
+    <a href="#questions">Questions</a>
+  </nav>
+  <a class="tel" href="tel:1800849005">1800 849 005</a>
+  <a class="btn btn-sun top-cta" href="#quote">Get a free quote</a>
+</header>
+
+<main id="main">
+
+<!-- One house, one day -->
+<section class="day" id="day" aria-labelledby="day-h">
+  <div class="scene" id="scene">
+    <div class="photos" aria-hidden="true">
+      <img data-k="dawn"  src="img/day-dawn-1500.webp"  srcset="img/day-dawn-1500.webp 1500w, img/day-dawn-2360.webp 2360w"  sizes="(max-width:760px) 720px, 100vw" width="2360" height="1321" alt="">
+      <img data-k="noon"  src="img/day-noon-1500.webp"  srcset="img/day-noon-1500.webp 1500w, img/day-noon-2360.webp 2360w"  sizes="(max-width:760px) 720px, 100vw" width="2360" height="1321" alt="" fetchpriority="high">
+      <img data-k="dusk"  src="img/day-dusk-1500.webp"  srcset="img/day-dusk-1500.webp 1500w, img/day-dusk-2360.webp 2360w"  sizes="(max-width:760px) 720px, 100vw" width="2360" height="1321" alt="" fetchpriority="low">
+      <img data-k="night" src="img/day-night-1500.webp" srcset="img/day-night-1500.webp 1500w, img/day-night-2360.webp 2360w" sizes="(max-width:760px) 720px, 100vw" width="2360" height="1321" alt="" fetchpriority="low">
+    </div>
+    <div class="say">
+      <h1 id="day-h">Your roof can run the house, day and night.</h1>
+      <p class="lede">Solar panels and home batteries, designed and installed by one Australian team since 2013.</p>
+    </div>
+    <div class="arc" id="arc">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path id="arc-path" d="M0 100" fill="none" vector-effect="non-scaling-stroke"/></svg>
+      <label class="vh" for="hour">Time of day</label>
+      <input class="hour" id="hour" type="range" min="5.5" max="22" step="0.25" value="13" aria-describedby="day-now">
+      <span class="sun" id="sun" aria-hidden="true"><span class="sun-tip" id="sun-tip">Drag the sun</span></span>
+    </div>
+    <div class="presets" role="group" aria-label="Jump to a time of day">
+      <button type="button" data-h="6">Sunrise</button>
+      <button type="button" data-h="13" aria-pressed="true">Midday</button>
+      <button type="button" data-h="18.5">Sunset</button>
+      <button type="button" data-h="21">Night</button>
+    </div>
+  </div>
+  <div class="ground">
+    <p class="now" id="day-now"><b id="clock">1:00 pm</b> <span id="status">The panels are running the house, and the battery is full for tonight.</span></p>
+    <dl class="flows">
+      <div><dt>Panels</dt><dd id="f-solar">5.0 kW</dd></div>
+      <div><dt>House</dt><dd id="f-home">0.7 kW</dd></div>
+      <div><dt>Battery</dt><dd id="f-batt">100%</dd></div>
+      <div><dt id="f-grid-l">To the grid</dt><dd id="f-grid">4.3 kW</dd></div>
+    </dl>
+    <a class="btn btn-sun" href="#quote">Get a free quote</a>
+    <p class="fine">Sample figures for a sunny day with 18 panels (6.65 kW) and a 13.5 kWh battery. Your home will differ.</p>
+  </div>
+</section>
+
+<!-- Proof strip: facts from the current site -->
+<ul class="facts" aria-label="About Solar Merchants">
+  <li><b>3,000+</b> systems installed</li>
+  <li><b>Since 2013</b> Australian owned and operated</li>
+  <li><b>Licence 316732C</b> NETCC Approved Seller</li>
+  <li><b>Up to 25 years</b> manufacturer panel warranty</li>
+</ul>
+
+<!-- Size planner -->
+<section class="size" id="size" aria-labelledby="size-h">
+  <div class="size-ask">
+    <h2 id="size-h">See the system before you give us your number.</h2>
+    <p>Set your last power bill. We’ll show the package it points to and what it could make.</p>
+    <form id="planner" class="planner" novalidate>
+      <div class="field">
+        <label for="bill">Your quarterly power bill <output id="bill-out" for="bill">$600</output></label>
+        <input id="bill" type="range" min="200" max="1600" step="50" value="600">
+        <div class="ends" aria-hidden="true"><span>$200</span><span>$1,600</span></div>
+      </div>
+      <fieldset class="field pills">
+        <legend>Where is the roof?</legend>
+        <label><input type="radio" name="city" value="syd" checked><span>Sydney</span></label>
+        <label><input type="radio" name="city" value="mel"><span>Melbourne</span></label>
+      </fieldset>
+      <fieldset class="field pills">
+        <legend>Keep power for the evening?</legend>
+        <label><input type="radio" name="bat" value="1" checked><span>With a battery</span></label>
+        <label><input type="radio" name="bat" value="0"><span>Panels only</span></label>
+      </fieldset>
+    </form>
+  </div>
+  <div class="size-show">
+    <div class="roof" aria-hidden="true"><div class="array" id="array"></div></div>
+    <div class="result" aria-live="polite">
+      <p class="kw"><b id="r-kw">10.36 kW</b> <span id="r-n">28 panels</span></p>
+      <p id="r-kit">Trina 370 W panels with a Fronius Primo 8.2 kW inverter, plus a 13.5 kWh battery.</p>
+      <dl>
+        <div><dt>Could make</dt><dd id="r-make">40 kWh a day</dd></div>
+        <div><dt>Could save</dt><dd id="r-save">$1,450 to $1,900 a year</dd></div>
+      </dl>
+      <a class="btn btn-sun" href="#quote" id="r-cta">Quote this system</a>
+      <details class="how">
+        <summary>How this sample estimate works</summary>
+        <p>Package sizes and equipment come from the current Solar Merchants site. The savings are sample figures, not an offer. They assume 35c a kWh for power, $1.10 a day for supply, 5c a kWh for exports, and average output of 3.9 kWh (Sydney) or 3.6 kWh (Melbourne) per kW each day. Savings are held to 80% of your yearly bill with a battery and 50% without. A written quote would use your real bills and roof.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- Battery + rebate steps -->
+<section class="battery" id="battery" aria-labelledby="bat-h">
+  <figure class="bat-pic"><img src="img/battery-dusk-s.webp" srcset="img/battery-dusk-s.webp 860w, img/battery-dusk.webp 1600w" sizes="(max-width:960px) 100vw, 44vw" width="1600" height="892" loading="lazy" decoding="async" alt="Illustration of a white home battery and inverter on a dark weatherboard wall beside a lit kitchen window at dusk"></figure>
+  <div class="bat-body">
+    <h2 id="bat-h">The battery rebate steps down. Here is every step.</h2>
+    <p>The federal discount is set by the day your battery is installed, not the day you ask. Choose a size to see what each date is worth.</p>
+    <div class="field bat-field">
+      <label for="kwh">Usable battery size <output id="kwh-out" for="kwh">13.5 kWh</output></label>
+      <input id="kwh" type="range" min="5" max="40" step="0.5" value="13.5">
+    </div>
+    <p class="bat-sum" id="bat-sum" aria-live="polite"></p>
+    <div class="steps-chart" id="chart" role="img" aria-label="Column chart of the estimated federal battery discount by installation date. The same figures are in the table below."></div>
+    <p class="tip" id="chart-tip" aria-hidden="true"></p>
+    <details class="how">
+      <summary>See the figures as a table</summary>
+      <table id="chart-table"><caption class="vh">Estimated federal battery discount by installation date</caption><thead><tr><th scope="col">Installed</th><th scope="col">Estimated discount</th></tr></thead><tbody></tbody></table>
+    </details>
+    <p class="fine">Estimates at $38 a certificate, from the federal Cheaper Home Batteries Program page updated 15 December 2026. Steps from 1 March 2027 are announced and still need regulations to be made. The program ends on 31 December 2029.</p>
+    <p class="brands"><b>Batteries we install:</b> Tesla Powerwall, BYD Battery-Box, sonnenBatterie, Enphase and AlphaESS.</p>
+  </div>
+</section>
+
+<!-- Roofs from above -->
+<section class="roofs" id="roofs" aria-labelledby="roofs-h">
+  <h2 id="roofs-h">Four kinds of roof. One team for all of them.</h2>
+  <ul class="quilt">
+    <li>
+      <img src="img/roof-house.webp" width="1100" height="953" loading="lazy" decoding="async" alt="">
+      <h3>Homes</h3>
+      <p>A system drawn for your roofline and your bills, with monitoring on your phone.</p>
+      <a href="#quote" data-roof="home">Quote for a home</a>
+    </li>
+    <li>
+      <img src="img/roof-apartment.webp" width="1100" height="953" loading="lazy" decoding="async" alt="">
+      <h3>Apartments</h3>
+      <p>One roof shared between 5 to 60 units with SolShare. No work inside anyone’s home.</p>
+      <a href="#quote" data-roof="apartment">Quote for a building</a>
+    </li>
+    <li>
+      <img src="img/roof-business.webp" width="1100" height="953" loading="lazy" decoding="async" alt="">
+      <h3>Businesses</h3>
+      <p>Power made in trading hours, managed by an in-house commercial team, with finance.</p>
+      <a href="#quote" data-roof="business">Quote for a business</a>
+    </li>
+    <li>
+      <img src="img/roof-farm.webp" width="1100" height="953" loading="lazy" decoding="async" alt="">
+      <h3>Off the grid</h3>
+      <p>Panels, storage and backup for properties the grid doesn’t reach, or lets down.</p>
+      <a href="#quote" data-roof="offgrid">Quote for off-grid</a>
+    </li>
+  </ul>
+  <p class="also">Already have solar? We repair, clean and upgrade systems from any installer. For urgent repairs, call <a href="tel:0286770256">02 8677 0256</a>.</p>
+</section>
+
+<!-- Real work -->
+<section class="work" id="work" aria-labelledby="work-h">
+  <div class="work-head">
+    <h2 id="work-h">Real roofs, photographed by the crew.</h2>
+    <p>Every picture in this section is a Solar Merchants job.</p>
+  </div>
+  <div class="work-grid">
+    <figure class="w-a"><img src="img/house-brick.webp" srcset="img/house-brick-s.webp 800w, img/house-brick.webp 1200w" sizes="(max-width:760px) 100vw, 50vw" width="1200" height="900" loading="lazy" decoding="async" alt="Brick family home with solar panels along the ridge of its tile roof"><figcaption>Brick home, tile roof</figcaption></figure>
+    <figure class="w-b"><img src="img/strata-roof-s.webp" width="800" height="450" loading="lazy" decoding="async" alt="Rows of panels on the metal roof of an apartment building with the city behind"><figcaption>Apartment building, metal roof</figcaption></figure>
+    <figure class="w-c"><img src="img/terracotta-s.webp" width="800" height="600" loading="lazy" decoding="async" alt="Solar array on an orange terracotta tile roof"><figcaption>Terracotta tile roof</figcaption></figure>
+    <figure class="w-d"><img src="img/solshare-plant-s.webp" width="800" height="629" loading="lazy" decoding="async" alt="SolShare units and switchgear mounted on a block wall in a plant room"><figcaption>SolShare in the plant room</figcaption></figure>
+  </div>
+  <div class="solshare">
+    <div>
+      <h3>Certified SolShare installers in Victoria and New South Wales</h3>
+      <p>Shared solar we’ve put on apartment buildings around Melbourne.</p>
+    </div>
+    <ul>
+      <li><span>Footscray</span> 39.9 kW</li>
+      <li><span>Clifton Hill</span> 39.9 kW</li>
+      <li><span>Point Cook</span> 39.9 kW</li>
+      <li><span>Brunswick</span> 29.45 kW</li>
+      <li><span>St Kilda</span> 19.95 kW</li>
+      <li><span>Northcote</span> 19.95 kW</li>
+      <li><span>Kew</span> 18.05 kW</li>
+      <li><span>Brunswick</span> 16.15 kW</li>
+    </ul>
+  </div>
+</section>
+
+<!-- How it goes -->
+<section class="go" aria-labelledby="go-h">
+  <h2 id="go-h">Three steps. The first one is yours.</h2>
+  <ol class="go-list">
+    <li><h3>You send a bill</h3><p>We study your usage and your roof, then give you a written, itemised price.</p></li>
+    <li><h3>We do the work</h3><p>Design, rebate paperwork, grid approval and installation by accredited installers.</p></li>
+    <li><h3>We stay with it</h3><p>Monitoring is set up on your Wi-Fi, and our team handles warranty claims and health checks.</p></li>
+  </ol>
+  <div class="incl">
+    <h3>Already in the price</h3>
+    <ul>
+      <li>Meter change request</li>
+      <li>Rebate paperwork</li>
+      <li>Grid connection</li>
+      <li>Monitoring set-up</li>
+      <li>After-sales support</li>
+    </ul>
+  </div>
+</section>
+
+<!-- Questions -->
+<section class="qa" id="questions" aria-labelledby="qa-h">
+  <h2 id="qa-h">Questions people ask first</h2>
+  <div class="qa-list">
+    <details open><summary>Is solar still worth it as rebates shrink?</summary><p>The federal discount on panels runs until 2030 and gets smaller each year. The battery discount now steps down more often. We confirm what applies on your written quote, so you decide on real numbers.</p></details>
+    <details><summary>Does a battery keep the lights on in a blackout?</summary><p>It can, if the system is designed for backup. Tell us which rooms or appliances matter to you, and we’ll size it for them.</p></details>
+    <details><summary>How long does installation take?</summary><p>Most homes take a day or two on site once approvals are in place. Commercial and off-grid projects take longer and are scheduled with you.</p></details>
+    <details><summary>Can you fix a system someone else installed?</summary><p>Yes. We repair and maintain systems from other installers, including companies that have closed.</p></details>
+    <details><summary>Can an apartment building share one system?</summary><p>Yes. SolShare measures each unit’s demand and splits the solar between them. It suits buildings of 5 to 60 apartments.</p></details>
+  </div>
+</section>
+
+<!-- Quote -->
+<section class="quote" id="quote" aria-labelledby="q-h">
+  <img class="quote-bg" src="img/suburb-s.webp" srcset="img/suburb-s.webp 1000w, img/suburb.webp 2000w" sizes="100vw" width="2000" height="1115" loading="lazy" decoding="async" alt="">
+  <form id="qform" class="qform" novalidate aria-labelledby="q-h">
+    <h2 id="q-h">Get a written quote, free.</h2>
+    <p class="q-step" id="q-step" aria-live="polite">Step 1 of 3</p>
+    <div class="q-bar" aria-hidden="true"><i id="q-fill"></i></div>
+
+    <fieldset class="pane" data-pane="1">
+      <legend tabindex="-1">What are we putting solar on?</legend>
+      <div class="tiles">
+        <label><input type="radio" name="roof" value="home"><span><img src="img/roof-house-s.webp" width="360" height="312" loading="lazy" alt=""><b>A home</b></span></label>
+        <label><input type="radio" name="roof" value="apartment"><span><img src="img/roof-apartment-s.webp" width="360" height="312" loading="lazy" alt=""><b>Apartments</b></span></label>
+        <label><input type="radio" name="roof" value="business"><span><img src="img/roof-business-s.webp" width="360" height="312" loading="lazy" alt=""><b>A business</b></span></label>
+        <label><input type="radio" name="roof" value="offgrid"><span><img src="img/roof-farm-s.webp" width="360" height="312" loading="lazy" alt=""><b>Off-grid</b></span></label>
+      </div>
+      <p class="err" id="e-roof" hidden>Choose the kind of roof first.</p>
+    </fieldset>
+
+    <fieldset class="pane" data-pane="2" hidden>
+      <legend tabindex="-1">Where is it, and what do you need?</legend>
+      <div class="in"><label for="post">Postcode</label><input id="post" type="text" name="post" inputmode="numeric" autocomplete="postal-code" maxlength="4" aria-describedby="e-post" required><p class="err" id="e-post" hidden>Enter a 4-digit Australian postcode.</p></div>
+      <div class="in"><label for="need">I’d like</label>
+        <select id="need" name="need"><option>Solar and a battery</option><option>Solar panels only</option><option>A battery for my existing solar</option><option>Repairs or maintenance</option></select></div>
+      <p class="plan-note" id="plan-note" hidden></p>
+    </fieldset>
+
+    <fieldset class="pane" data-pane="3" hidden>
+      <legend tabindex="-1">Who should we reply to?</legend>
+      <div class="in"><label for="name">Full name</label><input id="name" type="text" name="name" autocomplete="name" maxlength="80" aria-describedby="e-name" required><p class="err" id="e-name" hidden>Enter your name.</p></div>
+      <div class="in"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="20" aria-describedby="e-phone" required><p class="err" id="e-phone" hidden>Enter an Australian phone number, like 0412 345 678.</p></div>
+      <div class="in"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" maxlength="120" aria-describedby="e-email" required><p class="err" id="e-email" hidden>Enter an email address, like name@example.com.</p></div>
+      <label class="ok"><input type="checkbox" id="ok" name="ok" aria-describedby="e-ok"><span>Solar Merchants can contact me about this quote.</span></label>
+      <p class="err" id="e-ok" hidden>Tick the box so we can reply to you.</p>
+    </fieldset>
+
+    <div class="pane done" data-pane="4" hidden tabindex="-1">
+      <h3>That’s the whole form.</h3>
+      <p id="done-text"></p>
+      <p>This is a design sample, so nothing was sent or saved. On the live site, this would go to the Solar Merchants team.</p>
+    </div>
+
+    <div class="q-nav">
+      <button type="button" class="btn btn-line" id="q-back" hidden>Back</button>
+      <button type="submit" class="btn btn-sun" id="q-next">Next</button>
+    </div>
+    <ul class="assure">
+      <li>Licence 316732C</li>
+      <li>Itemised, in writing</li>
+      <li>No obligation</li>
+    </ul>
+    <noscript><p>This form needs JavaScript. Call <a href="tel:1800849005">1800 849 005</a> instead.</p></noscript>
+  </form>
+</section>
+</main>
+
+<footer class="foot">
+  <img src="img/logo-dark.webp" width="640" height="331" loading="lazy" alt="Solar Merchants">
+  <p class="foot-line">The Best Under The Sun</p>
+  <ul class="foot-contact">
+    <li><a href="tel:1800849005">1800 849 005</a> free call</li>
+    <li><a href="tel:0286770256">02 8677 0256</a> office and urgent repairs</li>
+    <li><a href="mailto:info@solarmerchants.com.au">info@solarmerchants.com.au</a></li>
+  </ul>
+  <p class="fine">Design sample only. The house at the top, the four roofs from above, the battery and the suburb are AI-made illustrations, not Solar Merchants jobs. Company facts come from the current solarmerchants.com.au and need confirming before launch.</p>
+</footer>
+
+<div class="dock" aria-label="Quick contact" role="region"><a class="btn btn-line" href="tel:1800849005">Call us</a><a class="btn btn-sun" href="#quote">Get a free quote</a></div>
+</body>
+</html>
