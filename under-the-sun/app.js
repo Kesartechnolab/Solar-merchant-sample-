@@ -288,7 +288,7 @@
     back.hidden = s === 1 || done; next.hidden = done;
     next.textContent = s === 3 ? 'Send my enquiry' : 'Next';
     if (s === 2) { var n = $('plan-note'); n.hidden = !touchedPlan; n.textContent = touchedPlan ? 'We’ll start from the system you sized: ' + plan + '.' : ''; }
-    if (focus) { var pane = form.querySelector('[data-pane="' + s + '"]'); (pane.querySelector('legend') || pane).focus({ preventScroll: true }); }
+    if (focus) { var pane = form.querySelector('[data-pane="' + s + '"]'); (pane.querySelector('legend') || pane).focus({ preventScroll: true }); if (form.getBoundingClientRect().top < 80) form.scrollIntoView(); } // keep the new question clear of the header
   }
   form.addEventListener('submit', function (e) {
     e.preventDefault();
