@@ -1,0 +1,1 @@
+setTimeout(()=>document.querySelectorAll('iframe').forEach(f=>{f.onload=()=>f.contentDocument.querySelectorAll('img').forEach(i=>i.loading='eager');f.src=f.dataset.s}),1200)
