@@ -7,6 +7,14 @@
   var money = function (n) { return '$' + Math.round(n).toLocaleString('en-AU'); };
   var fill = function (r) { r.style.setProperty('--p', ((r.value - r.min) / (r.max - r.min) * 100) + '%'); };
 
+  // Today's date in Sydney, so dated rebates are right wherever the page is opened.
+  function today() {
+    try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Australia/Sydney', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); }
+    catch (e) { return new Date().toISOString().slice(0, 10); }
+  }
+
+  function el(tag, text, cls) { var n = document.createElement(tag); if (text) n.textContent = text; if (cls) n.className = cls; return n; }
+
   /* ---------- Menu ---------- */
   var menuBtn = document.querySelector('.menu-btn'), nav = $('nav');
   function menu(open) { nav.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', String(open)); }
@@ -16,6 +24,8 @@
     if (e.key === 'Escape' && nav.classList.contains('open')) { menu(false); menuBtn.focus(); }
   });
 
+  (function () {
+  if (!$('scene')) return;
   /* ---------- One house, one day (sample model: 6.65 kW of panels, 13.5 kWh battery, sunny day) ---------- */
   var START = 5.5, END = 22, STEP = 0.25, CAP = 13.5;
   function solarAt(h) { return (h <= 5.75 || h >= 19) ? 0 : 5.1 * Math.pow(Math.sin(Math.PI * (h - 5.75) / 13.25), 1.25); }
@@ -120,6 +130,7 @@
     Promise.all([ready(pics.dawn), ready(pics.noon)]).then(function () { setTimeout(begin, 350); });
     setTimeout(begin, 6000); // slow connection: move on anyway
   }
+  })();
 
   /* ---------- Size planner (package list from the current site, savings are samples) ---------- */
   var KITS = [
@@ -129,7 +140,8 @@
     { kw: 19.98, n: 54, cols: 18, w: '80%', kit: 'Trina 370 W panels with a Fronius Symo 15 kW inverter', upto: Infinity }
   ];
   var YIELD = { syd: 3.9, mel: 3.6 };
-  var planner = $('planner'), bill = $('bill'), array = $('array'), touchedPlan = false, plan = null;
+  var planner = $('planner'), touchedPlan = false, plan = null, updatePlan = function () {};
+  function describe(k, battery, quarter) { return k.kw + ' kW with ' + k.n + ' panels' + (battery ? ' and a battery' : '') + ', for a bill of about ' + money(quarter) + ' a quarter'; }
   function round50(n) { return Math.round(n / 50) * 50; }
   function estimate(quarter, city, battery) {
     var use = Math.max(3, (quarter / 91.25 - 1.10) / .35);
@@ -140,6 +152,9 @@
     var save = Math.min(365 * (self * .35 + (make - self) * .05), quarter * 4 * (battery ? .8 : .5)); // stay well under the yearly bill
     return { kit: k, use: use, make: make, low: round50(save * .75), high: round50(save) };
   }
+  (function () {
+  if (!planner) return;
+  var bill = $('bill'), array = $('array');
   function drawPanels(k) {
     var have = array.children.length;
     array.style.setProperty('--cols', k.cols); array.style.setProperty('--w', k.w);
@@ -150,7 +165,7 @@
       array.appendChild(p);
     }
   }
-  function updatePlan() {
+  updatePlan = function () {
     var f = planner.elements, battery = f.bat.value === '1';
     fill(bill);
     $('bill-out').textContent = money(+bill.value);
@@ -161,11 +176,17 @@
     $('r-kit').textContent = e.kit.kit + (battery ? ', plus a 13.5 kWh battery.' : '.');
     $('r-make').textContent = Math.round(e.make) + ' kWh a day';
     $('r-save').textContent = money(e.low) + ' to ' + money(e.high) + ' a year';
-    plan = e.kit.kw + ' kW with ' + e.kit.n + ' panels' + (battery ? ' and a battery' : '') + ', for a bill of about ' + money(+bill.value) + ' a quarter';
-  }
+    plan = describe(e.kit, battery, +bill.value);
+    var cta = $('r-cta'); // on pages without the form, carry the answers to the contact page
+    if (cta.getAttribute('href').charAt(0) !== '#') cta.setAttribute('href', cta.getAttribute('href').split('#')[0] + '#home,' + bill.value + ',' + f.city.value + ',' + f.bat.value);
+  };
   planner.addEventListener('input', function () { touchedPlan = true; updatePlan(); });
   planner.addEventListener('submit', function (e) { e.preventDefault(); });
+  updatePlan();
+  })();
 
+  (function () {
+  if (!$('kwh')) return;
   /* ---------- Battery rebate steps (DCCEEW, page updated 15 Dec 2026) ---------- */
   var T1 = [[14, 1], [28, .6], [50, .15]], T2 = [[14, 1], [28, .3], [50, .15]], T3 = [[14, 1], [25, .3]];
   var PERIODS = [
@@ -190,14 +211,8 @@
     p[4].forEach(function (t) { if (kwh > from) eq += (Math.min(kwh, t[0]) - from) * t[1]; from = t[0]; });
     return Math.floor(eq * p[3] + 1e-9) * STC;
   }
-  // Today's date in Sydney, so the current step is right wherever the page is opened.
-  function today() {
-    try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Australia/Sydney', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); }
-    catch (e) { return new Date().toISOString().slice(0, 10); }
-  }
   var live = PERIODS.filter(function (p) { return p[1] >= today(); });
   var kwh = $('kwh'), chart = $('chart'), tip = $('chart-tip'), body = document.querySelector('#chart-table tbody'), cols = [];
-  function el(tag, text, cls) { var n = document.createElement(tag); if (text) n.textContent = text; if (cls) n.className = cls; return n; }
   live.forEach(function (p, i) {
     var c = el('div', '', 'col' + (i ? '' : ' on')), b = el('b'), bar = el('i');
     if (i > 1 && i < live.length - 1) b.hidden = true;
@@ -238,7 +253,11 @@
     tip.textContent = 'Point to a column, or tap it, to see its dates.';
   }
   kwh.addEventListener('input', updateRebate);
+  updateRebate();
+  })();
 
+  (function () {
+  if (!$('qform')) return;
   /* ---------- Quote form: checks the answers, sends nothing ---------- */
   var form = $('qform'), step = 1, back = $('q-back'), next = $('q-next');
   var CHECK = {
@@ -292,12 +311,170 @@
       var r = form.querySelector('input[name=roof][value="' + a.dataset.roof + '"]'); if (r) { r.checked = true; $('e-roof').hidden = true; }
     });
   });
-  $('r-cta').addEventListener('click', function () {
+  if (planner) $('r-cta').addEventListener('click', function () {
     touchedPlan = true; updatePlan(); if (step === 4) show(1);
     form.querySelector('input[name=roof][value=home]').checked = true;
     $('need').selectedIndex = planner.elements.bat.value === '1' ? 0 : 1;
     if (step === 2) show(2);
   });
+  // Arriving from another page, like /contact/#home,600,syd,1. Every part is checked against a fixed list.
+  function fromLink() {
+    var p = location.hash.slice(1).split(',');
+    if (['home', 'apartment', 'business', 'offgrid'].indexOf(p[0]) < 0) return;
+    if (step === 4) show(1);
+    form.querySelector('input[name=roof][value=' + p[0] + ']').checked = true; $('e-roof').hidden = true;
+    var quarter = +p[1];
+    if (!planner && quarter >= 200 && quarter <= 1600 && YIELD.hasOwnProperty(p[2]) && /^[01]$/.test(p[3])) {
+      plan = describe(estimate(quarter, p[2], p[3] === '1').kit, p[3] === '1', quarter); touchedPlan = true;
+      $('need').selectedIndex = p[3] === '1' ? 0 : 1;
+    }
+    if (!$('quote-top')) return;
+    form.scrollIntoView();
+  }
+  show(1); fromLink();
+  window.addEventListener('hashchange', fromLink);
+  })();
 
-  updatePlan(); updateRebate(); show(1);
+  /* ---------- Section arc on phones: bring the current page into view ---------- */
+  (function () {
+    var strip = document.querySelector('.arcnav ul'), here = strip && strip.querySelector('[aria-current]');
+    if (here) strip.scrollLeft = here.parentNode.offsetLeft - 20;
+  })();
+
+  /* ---------- Apartments: one roof, twelve flats (simplified illustration) ---------- */
+  (function () {
+    var block = $('flats'); if (!block) return;
+    var ROOF = 13, flats = all('button', block);
+    // Share evenly, and pass on what a flat can't use to the others.
+    function share(needs) {
+      var got = needs.map(function () { return 0; }), left = ROOF, open = needs.map(function (n, i) { return i; }).filter(function (i) { return needs[i] > 0; });
+      while (open.length && left > .001) {
+        var each = left / open.length; left = 0;
+        open = open.filter(function (i) { var take = Math.min(each, needs[i] - got[i]); got[i] += take; left += each - take; return needs[i] - got[i] > .001; });
+      }
+      return got;
+    }
+    function draw() {
+      var needs = flats.map(function (b) { return b.getAttribute('aria-pressed') === 'true' ? +b.dataset.need : 0; }), got = share(needs);
+      var used = got.reduce(function (a, b) { return a + b; }, 0), on = needs.filter(Boolean).length, wants = needs.reduce(function (a, b) { return a + b; }, 0);
+      flats.forEach(function (b, i) { b.lastElementChild.textContent = needs[i] ? got[i].toFixed(1) + ' kW' : 'Out'; });
+      $('s-on').textContent = on + ' of 12';
+      $('s-used').textContent = used.toFixed(1) + ' kW';
+      $('s-left').textContent = (ROOF - used).toFixed(1) + ' kW';
+      $('s-say').textContent = !on ? 'Nobody is using power, so all of it goes to the grid.' : wants > ROOF + .01 ? 'Demand is higher than the roof can meet, so SolShare splits the solar evenly and the grid covers the rest.' : 'Every flat that needs power is running on the roof.';
+    }
+    block.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')); draw();
+    });
+    $('s-all').addEventListener('click', function () {
+      var full = flats.every(function (b) { return b.getAttribute('aria-pressed') === 'true'; });
+      flats.forEach(function (b) { b.setAttribute('aria-pressed', String(!full)); }); draw();
+    });
+    draw();
+  })();
+
+  /* ---------- Businesses: trading hours against the sun (illustration) ---------- */
+  (function () {
+    var f = $('trade'); if (!f) return;
+    var SHIFT = { day: [8, 18, .12], early: [5.5, 15, .1], clock: [0, 24, .85] };
+    function sun(h) { return h <= 5.75 || h >= 19 ? 0 : Math.pow(Math.sin(Math.PI * (h - 5.75) / 13.25), 1.25); }
+    function load(h, s) { var a = SHIFT[s]; if (s === 'clock') return .72; var up = Math.max(0, Math.min(1, (h - a[0] + .75) / 1.5)), down = Math.max(0, Math.min(1, (a[1] + .75 - h) / 1.5)); return a[2] + (.82 - a[2]) * Math.min(up, down); }
+    function path(fn, close) {
+      var d = '';
+      for (var h = 0; h <= 24; h += .25) d += (d ? 'L' : 'M') + (h / 24 * 960).toFixed(1) + ' ' + (300 - fn(h) * 270).toFixed(1);
+      return close ? d + 'L960 300L0 300Z' : d;
+    }
+    function draw() {
+      var s = f.elements.shift.value, l = function (h) { return load(h, s); }, made = 0, used = 0, need = 0;
+      for (var h = 0; h < 24; h += .25) { made += sun(h); used += Math.min(sun(h), l(h)); need += l(h); }
+      $('t-sun').setAttribute('d', path(sun, true));
+      $('t-used').setAttribute('d', path(function (h) { return Math.min(sun(h), l(h)); }, true));
+      $('t-load').setAttribute('d', path(l));
+      $('t-self').textContent = Math.round(used / made * 100) + '%';
+      $('t-cover').textContent = Math.round(used / need * 100) + '%';
+    }
+    f.addEventListener('input', draw); f.addEventListener('submit', function (e) { e.preventDefault(); });
+    draw();
+  })();
+
+  /* ---------- Off-grid and hybrid: how long a full battery lasts (sample averages) ---------- */
+  (function () {
+    var f = $('blackout'); if (!f) return;
+    function draw() {
+      var sum = 0, n = 0, cap = +f.elements.cap.value;
+      all('input[type=checkbox]', f).forEach(function (c) { if (c.checked) { sum += +c.value; n++; } });
+      var h = sum ? cap / sum : 0;
+      $('b-time').textContent = !n ? 'Nothing is on' : h >= 48 ? 'About ' + Math.floor(h / 24) + ' days' : h >= 10 ? 'About ' + Math.round(h) + ' hours' : 'About ' + (Math.round(h * 2) / 2) + ' hours';
+      $('b-say').textContent = n ? 'from a full ' + cap + ' kWh battery, before the sun adds more. You’re drawing about ' + (sum * 1000).toLocaleString('en-AU', { maximumFractionDigits: 0 }) + ' watts.' : 'Switch something on to see how long the battery lasts.';
+    }
+    f.addEventListener('input', draw); f.addEventListener('submit', function (e) { e.preventDefault(); });
+    draw();
+  })();
+
+  /* ---------- Certificates: size x zone x years left (Clean Energy Regulator method, sample price) ---------- */
+  (function () {
+    var f = $('certs'); if (!f) return;
+    var ZONE = { syd: 1.382, mel: 1.185 }, YEARS = [[2026, 5], [2027, 4], [2028, 3], [2029, 2], [2030, 1]], year = +today().slice(0, 4);
+    var chart = $('c-chart'), body = document.querySelector('#c-table tbody'), cols = [];
+    YEARS.filter(function (y) { return y[0] >= year; }).forEach(function (y, i) {
+      var c = el('div', '', 'col' + (i ? '' : ' on')), b = el('b'), bar = el('i'), n = el('span', String(y[0]), 'yr');
+      c.appendChild(b); c.appendChild(bar); c.appendChild(n); chart.appendChild(c);
+      var tr = el('tr'), th = el('th', String(y[0])), t1 = el('td'), t2 = el('td'); th.scope = 'row'; [th, t1, t2].forEach(function (x) { tr.appendChild(x); }); body.appendChild(tr);
+      cols.push({ y: y, b: b, bar: bar, t1: t1, t2: t2 });
+    });
+    function draw() {
+      var size = +f.elements.size.value, z = ZONE[f.elements.zone.value]; fill(f.elements.size);
+      $('size-out').textContent = size + ' kW';
+      var top = Math.floor(20 * 1.382 * 5);
+      cols.forEach(function (c) {
+        var n = Math.floor(size * z * c.y[1] + 1e-9);
+        c.b.textContent = money(n * 38); c.t1.textContent = n; c.t2.textContent = money(n * 38);
+        c.bar.style.height = Math.max(1, n / top * 78) + '%';
+      });
+      $('c-sum').textContent = cols.length ? Math.floor(size * z * cols[0].y[1] + 1e-9) + ' certificates if it’s installed in ' + cols[0].y[0] + ', worth about ' + cols[0].b.textContent + ' off the price.' : 'The certificate scheme has ended.';
+    }
+    f.addEventListener('input', draw); f.addEventListener('submit', function (e) { e.preventDefault(); });
+    draw();
+  })();
+
+  /* ---------- Packages: one brand pairing at a time ---------- */
+  (function () {
+    var f = $('pairs'); if (!f) return;
+    f.hidden = false;
+    var sets = all('.pair');
+    function draw() { sets.forEach(function (s) { s.hidden = s.id !== f.elements.pair.value; }); }
+    f.addEventListener('input', draw); f.addEventListener('submit', function (e) { e.preventDefault(); });
+    draw();
+  })();
+
+  /* ---------- Questions: find a word ---------- */
+  (function () {
+    var box = $('find'); if (!box) return;
+    box.closest('form').hidden = false;
+    var items = all('.faq-group details'), groups = all('.faq-group');
+    items.forEach(function (d) { d.words = d.textContent.toLowerCase(); });
+    box.addEventListener('input', function () {
+      var q = box.value.trim().toLowerCase().split(/\s+/).filter(Boolean), n = 0;
+      items.forEach(function (d) { var hit = q.every(function (w) { return d.words.indexOf(w) > -1; }); d.hidden = !hit; if (hit) n++; });
+      groups.forEach(function (g) { g.hidden = !g.querySelector('details:not([hidden])'); });
+      $('found').textContent = !q.length ? '' : n ? n + (n === 1 ? ' answer' : ' answers') : 'No answers with those words. Try another word, or call 1800 849 005.';
+    });
+    box.closest('form').addEventListener('submit', function (e) { e.preventDefault(); });
+    if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t && t.tagName === 'DETAILS') t.open = true; }
+  })();
+
+  /* ---------- Gallery: larger view ---------- */
+  (function () {
+    var box = $('viewer'); if (!box || !box.showModal) return;
+    var links = all('.wall a'), at = 0, img = $('v-img'), cap = $('v-cap');
+    function show(i) { at = (i + links.length) % links.length; var a = links[at], t = a.querySelector('img'); img.src = a.getAttribute('href'); img.alt = t.alt; cap.textContent = a.parentNode.querySelector('figcaption').textContent + ', ' + (at + 1) + ' of ' + links.length; }
+    links.forEach(function (a, i) { a.addEventListener('click', function (e) { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); show(i); box.showModal(); }); });
+    $('v-prev').addEventListener('click', function () { show(at - 1); });
+    $('v-next').addEventListener('click', function () { show(at + 1); });
+    $('v-close').addEventListener('click', function () { box.close(); });
+    box.addEventListener('click', function (e) { if (e.target === box) box.close(); });
+    box.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') show(at - 1); if (e.key === 'ArrowRight') show(at + 1); });
+    box.addEventListener('close', function () { links[at].focus(); });
+  })();
 })();

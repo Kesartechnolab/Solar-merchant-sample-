@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact | Solar Merchants (design sample)</title>
+<meta name="description" content="Three short steps and we can start a written quote. Prefer to talk? The free number is answered 24 hours.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0f3b2e">
+<link rel="icon" href="/under-the-sun/img/icon.png" type="image/png">
+<link rel="preload" href="/under-the-sun/font/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/under-the-sun/app.css">
+<script src="/under-the-sun/app.js" defer></script>
+</head>
+<body class="inner">
+<a class="skip" href="#main">Skip to content</a>
+<p class="ribbon">Design sample by Kesar Technolab. This is not the live Solar Merchants site, and nothing you enter is sent.</p>
+
+<header class="top">
+  <a class="logo" href="/under-the-sun/" aria-label="Solar Merchants, home page"><img src="/under-the-sun/img/logo-light.webp" width="640" height="331" alt="Solar Merchants"></a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" class="nav" aria-label="Main">
+    <a href="/under-the-sun/services/">What we install</a>
+    <a href="/under-the-sun/packages/">Packages</a>
+    <a href="/under-the-sun/incentives/">Rebates</a>
+    <a href="/under-the-sun/case-studies/">Case studies</a>
+    <a href="/under-the-sun/updates/">Updates</a>
+    <a href="/under-the-sun/about/" aria-current="true">About</a>
+    <a class="nav-only" href="/under-the-sun/contact/">Contact</a>
+  </nav>
+  <a class="tel" href="tel:1800849005">1800 849 005</a>
+  <a class="btn btn-sun top-cta" href="#quote">Get a free quote</a>
+</header>
+
+<main id="main">
+<section class="sky t-dusk plain"><nav class="arcnav" aria-label="About Solar Merchants"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 100L2 93.72L4 87.47L6 81.26L8 75.13L10 69.10L12 63.19L14 57.42L16 51.82L18 46.42L20 41.22L22 36.26L24 31.55L26 27.10L28 22.95L30 19.10L32 15.57L34 12.37L36 9.52L38 7.02L40 4.89L42 3.14L44 1.77L46 0.79L48 0.20L50 0.00L52 0.20L54 0.79L56 1.77L58 3.14L60 4.89L62 7.02L64 9.52L66 12.37L68 15.57L70 19.10L72 22.95L74 27.10L76 31.55L78 36.26L80 41.22L82 46.42L84 51.82L86 57.42L88 63.19L90 69.10L92 75.13L94 81.26L96 87.47L98 93.72L100 100.00" fill="none" vector-effect="non-scaling-stroke"/></svg><ul><li><a href="/under-the-sun/about/">Our story</a></li><li><a href="/under-the-sun/why-solar-merchants/">Why us</a></li><li><a href="/under-the-sun/case-studies/">Case studies</a></li><li><a href="/under-the-sun/gallery/">Gallery</a></li><li><a href="/under-the-sun/updates/">Updates</a></li><li><a href="/under-the-sun/faq/">Questions</a></li><li><a href="/under-the-sun/contact/" aria-current="page">Contact</a></li><li><a href="/under-the-sun/terms/">Terms</a></li></ul></nav><div class="say-in"><h1>Tell us about the roof.</h1><p class="lede">Three short steps and we can start a written quote. Prefer to talk? The free number is answered 24 hours.</p><div class="acts"><a class="btn btn-sun" href="#quote">Start a quote</a><a class="btn btn-line" href="tel:1800849005">Call 1800 849 005</a></div></div></section>
+<div id="quote-top"><!-- Quote -->
+<section class="quote" id="quote" aria-labelledby="q-h">
+  <img class="quote-bg" src="/under-the-sun/img/suburb-s.webp" srcset="/under-the-sun/img/suburb-s.webp 1000w, /under-the-sun/img/suburb.webp 2000w" sizes="100vw" width="2000" height="1115" loading="lazy" decoding="async" alt="">
+  <form id="qform" class="qform" novalidate aria-labelledby="q-h">
+    <h2 id="q-h">Get a written quote, free.</h2>
+    <p class="q-step" id="q-step" aria-live="polite">Step 1 of 3</p>
+    <div class="q-bar" aria-hidden="true"><i id="q-fill"></i></div>
+
+    <fieldset class="pane" data-pane="1">
+      <legend tabindex="-1">What are we putting solar on?</legend>
+      <div class="tiles">
+        <label><input type="radio" name="roof" value="home"><span><img src="/under-the-sun/img/roof-house-s.webp" width="360" height="312" loading="lazy" alt=""><b>A home</b></span></label>
+        <label><input type="radio" name="roof" value="apartment"><span><img src="/under-the-sun/img/roof-apartment-s.webp" width="360" height="312" loading="lazy" alt=""><b>Apartments</b></span></label>
+        <label><input type="radio" name="roof" value="business"><span><img src="/under-the-sun/img/roof-business-s.webp" width="360" height="312" loading="lazy" alt=""><b>A business</b></span></label>
+        <label><input type="radio" name="roof" value="offgrid"><span><img src="/under-the-sun/img/roof-farm-s.webp" width="360" height="312" loading="lazy" alt=""><b>Off-grid</b></span></label>
+      </div>
+      <p class="err" id="e-roof" hidden>Choose the kind of roof first.</p>
+    </fieldset>
+
+    <fieldset class="pane" data-pane="2" hidden>
+      <legend tabindex="-1">Where is it, and what do you need?</legend>
+      <div class="in"><label for="post">Postcode</label><input id="post" type="text" name="post" inputmode="numeric" autocomplete="postal-code" maxlength="4" aria-describedby="e-post" required><p class="err" id="e-post" hidden>Enter a 4-digit Australian postcode.</p></div>
+      <div class="in"><label for="need">I’d like</label>
+        <select id="need" name="need"><option>Solar and a battery</option><option>Solar panels only</option><option>A battery for my existing solar</option><option>Repairs or maintenance</option><option>Rebates or finance</option></select></div>
+      <div class="in"><label for="msg">Anything else? (optional)</label><textarea id="msg" name="msg" rows="3" maxlength="1000"></textarea></div>
+      <p class="plan-note" id="plan-note" hidden></p>
+    </fieldset>
+
+    <fieldset class="pane" data-pane="3" hidden>
+      <legend tabindex="-1">Who should we reply to?</legend>
+      <div class="in"><label for="name">Full name</label><input id="name" type="text" name="name" autocomplete="name" maxlength="80" aria-describedby="e-name" required><p class="err" id="e-name" hidden>Enter your name.</p></div>
+      <div class="in"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="20" aria-describedby="e-phone" required><p class="err" id="e-phone" hidden>Enter an Australian phone number, like 0412 345 678.</p></div>
+      <div class="in"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" maxlength="120" aria-describedby="e-email" required><p class="err" id="e-email" hidden>Enter an email address, like name@example.com.</p></div>
+      <label class="ok"><input type="checkbox" id="ok" name="ok" aria-describedby="e-ok"><span>Solar Merchants can contact me about this quote.</span></label>
+      <p class="err" id="e-ok" hidden>Tick the box so we can reply to you.</p>
+    </fieldset>
+
+    <div class="pane done" data-pane="4" hidden tabindex="-1">
+      <h3>That’s the whole form.</h3>
+      <p id="done-text"></p>
+      <p>This is a design sample, so nothing was sent or saved. On the live site, this would go to the Solar Merchants team.</p>
+    </div>
+
+    <div class="q-nav">
+      <button type="button" class="btn btn-line" id="q-back" hidden>Back</button>
+      <button type="submit" class="btn btn-sun" id="q-next">Next</button>
+    </div>
+    <ul class="assure">
+      <li>Licence 316732C</li>
+      <li>Itemised, in writing</li>
+      <li>No obligation</li>
+    </ul>
+    <noscript><p>This form needs JavaScript. Call <a href="tel:1800849005">1800 849 005</a> instead.</p></noscript>
+  </form>
+</section>
+</div><section class="sec side"><div class="sec-h"><h2>Other ways to reach us</h2></div><dl class="lines wide-t"><div><dt>Free call</dt><dd><a href="tel:1800849005">1800 849 005</a></dd></div><div><dt>Office and urgent repairs</dt><dd><a href="tel:0286770256">02 8677 0256</a></dd></div><div><dt>Mobile</dt><dd><a href="tel:+61433159653">0433 159 653</a></dd></div><div><dt>Email</dt><dd><a href="mailto:info@solarmerchants.com.au">info@solarmerchants.com.au</a></dd></div><div><dt>Post</dt><dd>PO Box 3262, Parramatta NSW 2124</dd></div><div><dt>Victorian office</dt><dd>Rowville VIC 3178</dd></div><div><dt>Contractor licence</dt><dd>316732C</dd></div></dl></section>
+<section class="sec side tint"><div class="sec-h"><h2>Have these handy</h2></div><ol class="count big"><li><b>A recent power bill.</b> The usage graph on the back is the useful part.</li><li><b>A photo of the switchboard.</b> It tells us whether it needs work.</li><li><b>Your plans.</b> A battery, an electric car, an extension. It’s cheaper to allow for them now.</li></ol></section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-id">
+    <img src="/under-the-sun/img/logo-dark.webp" width="640" height="331" loading="lazy" alt="Solar Merchants">
+    <p class="foot-line">The Best Under The Sun</p>
+    <ul class="foot-contact">
+      <li><a href="tel:1800849005">1800 849 005</a> free call</li>
+      <li><a href="tel:0286770256">02 8677 0256</a> office and urgent repairs</li>
+      <li><a href="mailto:info@solarmerchants.com.au">info@solarmerchants.com.au</a></li>
+    </ul>
+  </div>
+  <div><h2>What we install</h2><ul><li><a href="/under-the-sun/services/">All services</a></li><li><a href="/under-the-sun/residential-solar/">Homes</a></li><li><a href="/under-the-sun/apartment-solar/">Apartments</a></li><li><a href="/under-the-sun/commercial-solar/">Businesses</a></li><li><a href="/under-the-sun/packages/">Packages</a></li><li><a href="/under-the-sun/products/">Products</a></li><li><a href="/under-the-sun/solar-maintenance/">Repairs and care</a></li><li><a href="/under-the-sun/hybrid-off-grid/">Batteries, off-grid</a></li></ul></div>
+  <div><h2>Rebates and finance</h2><ul><li><a href="/under-the-sun/incentives/">Overview</a></li><li><a href="/under-the-sun/government-incentives/">Federal</a></li><li><a href="/under-the-sun/renewable-energy-certificates/">Certificates</a></li><li><a href="/under-the-sun/feed-in-tariffs/">Feed-in tariffs</a></li><li><a href="/under-the-sun/nsw-battery-incentive/">New South Wales</a></li><li><a href="/under-the-sun/vic-solar-programs/">Victoria</a></li><li><a href="/under-the-sun/structured-finance/">Repayment plans</a></li><li><a href="/under-the-sun/asset-finance/">Asset finance</a></li></ul></div>
+  <div><h2>About Solar Merchants</h2><ul><li><a href="/under-the-sun/about/">Our story</a></li><li><a href="/under-the-sun/why-solar-merchants/">Why us</a></li><li><a href="/under-the-sun/case-studies/">Case studies</a></li><li><a href="/under-the-sun/gallery/">Gallery</a></li><li><a href="/under-the-sun/updates/">Updates</a></li><li><a href="/under-the-sun/faq/">Questions</a></li><li><a href="/under-the-sun/contact/">Contact</a></li><li><a href="/under-the-sun/terms/">Terms</a></li></ul></div>
+  <p class="fine">Design sample only. The white-brick house, the four roofs seen from above, the wall battery at dusk and the suburb are AI-made illustrations, not Solar Merchants jobs. Company facts and installation photos need confirming with Solar Merchants before launch.</p>
+</footer>
+
+<div class="dock" aria-label="Quick contact" role="region"><a class="btn btn-line" href="tel:1800849005">Call us</a><a class="btn btn-sun" href="#quote">Get a free quote</a></div>
+</body>
+</html>

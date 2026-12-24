@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Federal solar and battery incentives | Solar Merchants (design sample)</title>
+<meta name="description" content="Neither one is means-tested. Both come off the price upfront, and both are set by the day the system is installed.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0f3b2e">
+<link rel="icon" href="/under-the-sun/img/icon.png" type="image/png">
+<link rel="preload" href="/under-the-sun/font/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/under-the-sun/app.css">
+<script src="/under-the-sun/app.js" defer></script>
+</head>
+<body class="inner">
+<a class="skip" href="#main">Skip to content</a>
+<p class="ribbon">Design sample by Kesar Technolab. This is not the live Solar Merchants site, and nothing you enter is sent.</p>
+
+<header class="top">
+  <a class="logo" href="/under-the-sun/" aria-label="Solar Merchants, home page"><img src="/under-the-sun/img/logo-light.webp" width="640" height="331" alt="Solar Merchants"></a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" class="nav" aria-label="Main">
+    <a href="/under-the-sun/services/">What we install</a>
+    <a href="/under-the-sun/packages/">Packages</a>
+    <a href="/under-the-sun/incentives/" aria-current="true">Rebates</a>
+    <a href="/under-the-sun/case-studies/">Case studies</a>
+    <a href="/under-the-sun/updates/">Updates</a>
+    <a href="/under-the-sun/about/">About</a>
+    <a class="nav-only" href="/under-the-sun/contact/">Contact</a>
+  </nav>
+  <a class="tel" href="tel:1800849005">1800 849 005</a>
+  <a class="btn btn-sun top-cta" href="/under-the-sun/contact/">Get a free quote</a>
+</header>
+
+<main id="main">
+<section class="sky t-morning split"><nav class="arcnav" aria-label="Rebates and finance"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 100L2 93.72L4 87.47L6 81.26L8 75.13L10 69.10L12 63.19L14 57.42L16 51.82L18 46.42L20 41.22L22 36.26L24 31.55L26 27.10L28 22.95L30 19.10L32 15.57L34 12.37L36 9.52L38 7.02L40 4.89L42 3.14L44 1.77L46 0.79L48 0.20L50 0.00L52 0.20L54 0.79L56 1.77L58 3.14L60 4.89L62 7.02L64 9.52L66 12.37L68 15.57L70 19.10L72 22.95L74 27.10L76 31.55L78 36.26L80 41.22L82 46.42L84 51.82L86 57.42L88 63.19L90 69.10L92 75.13L94 81.26L96 87.47L98 93.72L100 100.00" fill="none" vector-effect="non-scaling-stroke"/></svg><ul><li><a href="/under-the-sun/incentives/">Overview</a></li><li><a href="/under-the-sun/government-incentives/" aria-current="page">Federal</a></li><li><a href="/under-the-sun/renewable-energy-certificates/">Certificates</a></li><li><a href="/under-the-sun/feed-in-tariffs/">Feed-in tariffs</a></li><li><a href="/under-the-sun/nsw-battery-incentive/">New South Wales</a></li><li><a href="/under-the-sun/vic-solar-programs/">Victoria</a></li><li><a href="/under-the-sun/structured-finance/">Repayment plans</a></li><li><a href="/under-the-sun/asset-finance/">Asset finance</a></li></ul></nav><div class="say-in"><h1>Two federal discounts, both shrinking on a schedule.</h1><p class="lede">Neither one is means-tested. Both come off the price upfront, and both are set by the day the system is installed.</p></div><figure class="sky-pic"><img src="/under-the-sun/img/two-storey-s.webp" width="800" height="450" fetchpriority="high" alt="Two-storey brick home with black panels on its tiled roof"></figure></section>
+<section class="sec narrow"><div class="sec-h"><h2>For panels</h2></div><p class="big-p">A new system earns small-scale technology certificates for each year left until 2030. We claim them and take their value off your price. Install in 2026 and you get five years’ worth. In 2027 it’s four.</p><a class="go-link" href="/under-the-sun/renewable-energy-certificates/">Work out your certificates</a></section>
+<!-- Battery + rebate steps -->
+<section class="battery" id="battery" aria-labelledby="bat-h">
+  <figure class="bat-pic"><img src="/under-the-sun/img/battery-dusk-s.webp" srcset="/under-the-sun/img/battery-dusk-s.webp 860w, /under-the-sun/img/battery-dusk.webp 1600w" sizes="100vw" width="1600" height="892" loading="lazy" decoding="async" alt="Illustration of a white home battery and inverter on a dark weatherboard wall beside a lit kitchen window at dusk"></figure>
+  <div class="bat-body">
+    <div class="bat-ask">
+      <h2 id="bat-h">The battery rebate steps down. Here is every step.</h2>
+      <p>The federal discount is set by the day your battery is installed, not the day you ask. Choose a size to see what each date is worth.</p>
+      <div class="field bat-field">
+        <label for="kwh">Usable battery size <output id="kwh-out" for="kwh">13.5 kWh</output></label>
+        <input id="kwh" type="range" min="5" max="40" step="0.5" value="13.5">
+      </div>
+      <p class="brands"><b>Batteries we install:</b> Tesla Powerwall, BYD Battery-Box, sonnenBatterie, Enphase and AlphaESS.</p>
+    </div>
+    <div class="bat-show">
+      <p class="bat-sum" id="bat-sum" aria-live="polite"></p>
+      <div class="steps-chart" id="chart" role="img" aria-label="Column chart of the estimated federal battery discount by installation date. The same figures are in the table below."></div>
+      <p class="tip" id="chart-tip" aria-hidden="true"></p>
+      <details class="how">
+        <summary>See the figures as a table</summary>
+        <table id="chart-table"><caption class="vh">Estimated federal battery discount by installation date</caption><thead><tr><th scope="col">Installed</th><th scope="col">Estimated discount</th></tr></thead><tbody></tbody></table>
+      </details>
+      <p class="fine">Estimates at $38 a certificate, from the federal Cheaper Home Batteries Program page updated 15 December 2026. Steps from 1 March 2027 are announced and still need regulations to be made. The program ends on 31 December 2029.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec side"><div class="sec-h"><h2>For bigger systems</h2></div><dl class="lines wide-t"><div><dt>100 kW to 1 MW</dt><dd>Mid-scale systems can also create small-scale certificates, with a fixed five-year entitlement that doesn’t shrink before the scheme ends in 2030.</dd></div><div><dt>Over 100 kW</dt><dd>Large-scale generation certificates are earned on the power the system makes, year by year.</dd></div></dl><p class="source">Checked 24 December 2026 on <a href="https://cer.gov.au/schemes/renewable-energy-target/small-scale-renewable-energy-scheme/small-scale-technology-certificates/calculate-small-scale-technology-certificate-entitlements" rel="noopener noreferrer" target="_blank">the Clean Energy Regulator</a>. Programs change, so we confirm yours on the written quote.</p></section>
+<section class="sec narrow tint"><div class="sec-h"><h2>For spare power</h2></div><p class="big-p">Your electricity retailer may pay you for what you export. It used to be the main reason to buy solar. Now it’s the smallest one.</p><a class="go-link" href="/under-the-sun/feed-in-tariffs/">What exports are worth now</a></section>
+<section class="close"><h2>Want the date locked in?</h2><p>The rebate follows the installation day, so ask us what’s free before the next step.</p><div class="acts"><a class="btn btn-sun" href="/under-the-sun/contact/">Get a free quote</a><a class="btn btn-line" href="tel:1800849005">Call 1800 849 005</a></div></section>
+</main>
+
+<footer class="foot">
+  <div class="foot-id">
+    <img src="/under-the-sun/img/logo-dark.webp" width="640" height="331" loading="lazy" alt="Solar Merchants">
+    <p class="foot-line">The Best Under The Sun</p>
+    <ul class="foot-contact">
+      <li><a href="tel:1800849005">1800 849 005</a> free call</li>
+      <li><a href="tel:0286770256">02 8677 0256</a> office and urgent repairs</li>
+      <li><a href="mailto:info@solarmerchants.com.au">info@solarmerchants.com.au</a></li>
+    </ul>
+  </div>
+  <div><h2>What we install</h2><ul><li><a href="/under-the-sun/services/">All services</a></li><li><a href="/under-the-sun/residential-solar/">Homes</a></li><li><a href="/under-the-sun/apartment-solar/">Apartments</a></li><li><a href="/under-the-sun/commercial-solar/">Businesses</a></li><li><a href="/under-the-sun/packages/">Packages</a></li><li><a href="/under-the-sun/products/">Products</a></li><li><a href="/under-the-sun/solar-maintenance/">Repairs and care</a></li><li><a href="/under-the-sun/hybrid-off-grid/">Batteries, off-grid</a></li></ul></div>
+  <div><h2>Rebates and finance</h2><ul><li><a href="/under-the-sun/incentives/">Overview</a></li><li><a href="/under-the-sun/government-incentives/">Federal</a></li><li><a href="/under-the-sun/renewable-energy-certificates/">Certificates</a></li><li><a href="/under-the-sun/feed-in-tariffs/">Feed-in tariffs</a></li><li><a href="/under-the-sun/nsw-battery-incentive/">New South Wales</a></li><li><a href="/under-the-sun/vic-solar-programs/">Victoria</a></li><li><a href="/under-the-sun/structured-finance/">Repayment plans</a></li><li><a href="/under-the-sun/asset-finance/">Asset finance</a></li></ul></div>
+  <div><h2>About Solar Merchants</h2><ul><li><a href="/under-the-sun/about/">Our story</a></li><li><a href="/under-the-sun/why-solar-merchants/">Why us</a></li><li><a href="/under-the-sun/case-studies/">Case studies</a></li><li><a href="/under-the-sun/gallery/">Gallery</a></li><li><a href="/under-the-sun/updates/">Updates</a></li><li><a href="/under-the-sun/faq/">Questions</a></li><li><a href="/under-the-sun/contact/">Contact</a></li><li><a href="/under-the-sun/terms/">Terms</a></li></ul></div>
+  <p class="fine">Design sample only. The white-brick house, the four roofs seen from above, the wall battery at dusk and the suburb are AI-made illustrations, not Solar Merchants jobs. Company facts and installation photos need confirming with Solar Merchants before launch.</p>
+</footer>
+
+<div class="dock" aria-label="Quick contact" role="region"><a class="btn btn-line" href="tel:1800849005">Call us</a><a class="btn btn-sun" href="/under-the-sun/contact/">Get a free quote</a></div>
+</body>
+</html>
