@@ -1,6 +1,7 @@
 /* Solar Merchants, "Under the Sun" sample. One family, one amber action colour, sky for tint. */
 @font-face{font-family:"Mona Sans";src:url(font/mona-sans.woff2) format("woff2");font-weight:200 900;font-stretch:75% 125%;font-display:swap}
 :root{
+  color-scheme:only light; /* stops Android from darkening the page and hiding the logo */
   --bottle:#0f3b2e; --leaf:#1f7a3f; --sun:#ffb11f; --sun-press:#f29d00;
   --sky:#e3f1fb; --night:#0b1e38; --paper:#fff; --ink:#0a2a20; --soft:#41594f; --rule:#c9d8d1; --bad:#b3261e;
   --gut:clamp(20px,5vw,80px); --gap:clamp(72px,9vw,136px);
@@ -35,7 +36,7 @@ button,input,select{font:inherit;color:inherit}
 /* Top */
 .ribbon{background:var(--bottle);color:#fff;font-size:14px;line-height:1.4;padding:7px var(--gut);text-align:center}
 .top{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:clamp(16px,2.4vw,36px);background:var(--paper);padding:8px var(--gut);min-height:84px}
-.logo img{width:132px}
+.logo img{width:140px}
 .nav{display:flex;gap:clamp(14px,1.9vw,30px);margin-left:auto}
 .nav a{color:var(--ink);text-decoration:none;font-size:16px;font-weight:560;padding:12px 0;border-bottom:3px solid transparent}
 .nav a:hover,.nav a[aria-current]{border-color:var(--sun)}
@@ -279,7 +280,7 @@ button,input,select{font:inherit;color:inherit}
   body{font-size:16.5px}
   .ribbon{font-size:13px;text-align:left}
   .top{min-height:68px;gap:10px}
-  .logo img{width:104px}
+  .logo img{width:122px}
   .top-cta{display:none}
   .scene{height:auto;padding-bottom:calc(58vw + 104px)}
   .photos img{left:50%;bottom:0;width:160vw;max-width:none;height:90vw;margin-left:-80vw}
