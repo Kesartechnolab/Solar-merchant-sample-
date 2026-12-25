@@ -226,9 +226,9 @@ html:not(.js) .controls{display:none}
 .bars tr.now th,.bars tr.now td.num{color:var(--oxide)}
 .bars td.was{color:var(--graphite)}
 @media (max-width:559px){
-  .bars td.bar{width:24%;padding-left:10px}
   .ledger.bars th,.ledger.bars td{padding:9px 8px 9px 0}
   .ledger.bars td.num{padding-right:0}
+  .ledger.bars td.bar{width:24%;padding:0 0 0 12px}
   .bars .long{display:none}
   .bars .short{display:inline}
   .ledger tbody th{white-space:normal}
