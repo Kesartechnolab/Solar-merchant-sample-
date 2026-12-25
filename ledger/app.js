@@ -29,7 +29,8 @@
       var picked = root.getAttribute('data-theme');
       return picked ? picked === 'dark' : deviceDark();
     };
-    var label = function () { themeBtn.textContent = isDark() ? 'Paper view' : 'Night view'; };
+    var themeText = $('#theme-label');
+    var label = function () { themeText.textContent = isDark() ? 'Paper view' : 'Night view'; };
     themeBtn.addEventListener('click', function () {
       root.setAttribute('data-theme', isDark() ? 'light' : 'dark');
       label();
