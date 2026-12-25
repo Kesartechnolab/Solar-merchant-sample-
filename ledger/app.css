@@ -146,6 +146,7 @@ figure.plate figcaption b{font-weight:500;color:var(--ink);white-space:nowrap}
 .ledger td.fact{font-family:var(--serif);font-size:1.25rem;line-height:1.3}
 .ledger td.src{font-size:.9375rem;color:var(--graphite)}
 .ledger td.num,.ledger th.num{text-align:right;font-family:var(--mono);font-size:.9375rem;white-space:nowrap;padding-right:0}
+.ledger thead th.num{font:500 .6875rem/1.4 var(--mono)}
 .ledger tfoot th,.ledger tfoot td{border-bottom:0;border-top:1px solid var(--ink);font-weight:600}
 .tag{display:inline-block;font:500 .6875rem/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:6px 8px;border:1px solid var(--ink);white-space:nowrap}
 .tag.due{border-style:dashed;border-color:var(--oxide);color:var(--oxide)}
@@ -193,7 +194,7 @@ html:not(.js) .controls{display:none}
 .js .no-js-note{display:none}
 .chart{border:1px solid var(--ink);background:var(--wash);padding:14px 12px 8px}
 .chart svg{width:100%;height:auto}
-.chart text{font:400 12px var(--mono);fill:var(--graphite)}
+.chart text{font:400 10.5px var(--mono);fill:var(--graphite)}
 .chart svg.compact text{font-size:12.5px}
 .chart .axis{stroke:var(--ink);stroke-width:1}
 .chart .grid{stroke:var(--rule);stroke-width:1}
@@ -217,13 +218,25 @@ html:not(.js) .controls{display:none}
 .plain{margin-top:14px;font:400 .8125rem/1.55 var(--mono);color:var(--graphite)}
 
 /* 06 Rebate schedule */
-.bars td.bar{width:46%;padding-right:0;vertical-align:middle}
+.bars td.bar{width:46%;padding:0 0 0 18px;vertical-align:middle}
+.bars .short{display:none}
 .bars svg{width:100%;height:12px}
 .bars rect{fill:var(--ink)}
 .bars tr.now rect{fill:var(--oxide)}
 .bars tr.now th,.bars tr.now td.num{color:var(--oxide)}
 .bars td.was{color:var(--graphite)}
-@media (max-width:559px){.bars td.bar{width:30%}.ledger.bars th,.ledger.bars td{padding-right:10px}}
+@media (max-width:559px){
+  .bars td.bar{width:24%;padding-left:10px}
+  .ledger.bars th,.ledger.bars td{padding:9px 8px 9px 0}
+  .ledger.bars td.num{padding-right:0}
+  .bars .long{display:none}
+  .bars .short{display:inline}
+  .ledger tbody th{white-space:normal}
+  .ledger td.num.due{white-space:normal;font-size:.8125rem;line-height:1.35;min-width:4.6rem}
+  .sheet .ledger td.num{white-space:normal;font-size:.8125rem;line-height:1.35;width:4.4rem}
+  .sheet .ledger th,.sheet .ledger td{padding-right:10px}
+  .sheet .ledger td.num{padding-right:0}
+}
 .tiers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:clamp(28px,4vw,48px)}
 .tiers .ledger{margin-top:0}
 .tiers h3{font:500 .75rem/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--graphite);margin-bottom:10px}
