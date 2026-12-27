@@ -190,12 +190,13 @@ h2{font-size:clamp(2rem,4.6vw,3.4rem)}
 /* Zig-zag services */
 .zig{display:grid;gap:56px;margin-top:44px}
 .zig-row{display:grid;gap:22px;align-items:center}
-@media (min-width:900px){.zig{gap:84px}.zig-row{grid-template-columns:1fr 1fr;gap:64px}.zig-row:nth-child(even) .zig-pic{order:2}}
+@media (min-width:720px){.zig{gap:64px}.zig-row{grid-template-columns:1fr 1fr;gap:36px}.zig-row:nth-child(even) .zig-pic{order:2}}
+@media (min-width:1000px){.zig{gap:84px}.zig-row{gap:64px}}
 .zig-pic{position:relative}
 .zig-pic img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--card-radius)}
 .zig-pic::after{content:"";position:absolute;inset:14px -14px -14px 14px;border:1px solid var(--amber);border-radius:var(--card-radius);z-index:-1;opacity:.55}
 .zig-row:nth-child(even) .zig-pic::after{inset:14px 14px -14px -14px}
-@media (max-width:899.98px){.zig-pic::after{display:none}}
+@media (max-width:999.98px){.zig-pic::after{display:none}}
 .zig-n{font-family:var(--head-font);font-size:1.5rem;color:var(--amber);margin-bottom:6px}
 .zig-text h3{font-family:var(--head-font);font-weight:400;font-size:clamp(1.8rem,3.4vw,2.5rem);line-height:1.1}
 .zig-lead{color:var(--muted);font-size:1.06rem;margin-top:12px}
@@ -248,7 +249,8 @@ h2{font-size:clamp(2rem,4.6vw,3.4rem)}
 /* Steps */
 .how{background:var(--panel);border-block:1px solid var(--line)}
 .trio{display:grid;gap:22px;margin-top:40px}
-@media (min-width:860px){.trio{grid-template-columns:repeat(3,1fr);gap:28px}}
+@media (min-width:720px){.trio{grid-template-columns:repeat(3,1fr);gap:18px}}
+@media (min-width:1000px){.trio{gap:28px}}
 .trio li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--card-radius);padding:26px 24px 26px;overflow:hidden}
 .trio-n{display:block;font-family:var(--head-font);font-size:5rem;line-height:.9;color:transparent;-webkit-text-stroke:1.5px var(--amber);margin-bottom:14px}
 .trio h3{font-size:1.2rem;margin-bottom:6px}
