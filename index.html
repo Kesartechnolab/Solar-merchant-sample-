@@ -10,7 +10,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0f1113);--ink:light-dark(#121314,#ecebe7);--mute:light-dark(#5b5f63,#a6a9ad);--line:light-dark(#e2e3e0,#2a2e33);--sky:light-dark(#1b58c9,#86b4ff)}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;display:flex;align-items:center;background:var(--bg);color:var(--ink);font:16.5px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main{width:100%;max-width:880px;margin:0 auto;padding:48px clamp(16px,5vw,40px)}
+main{width:100%;max-width:980px;margin:0 auto;padding:48px clamp(16px,5vw,40px)}
 h1{font:300 clamp(32px,5vw,48px)/1.1 Georgia,serif;margin:0 0 12px}
 p{margin:0;color:var(--mute)}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:36px}
@@ -21,6 +21,14 @@ a.card b{display:block;font:400 24px Georgia,serif;margin-bottom:6px}
 .new img{display:block;width:100%;height:auto;border-radius:5px;margin-bottom:20px}
 .brand img{display:block;width:190px;height:auto;margin-bottom:28px}
 .note{margin-top:28px;font-size:13px}
+h2{font:600 15px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);margin:40px 0 0}
+h2+.grid{margin-top:14px}
+.three{grid-template-columns:repeat(3,1fr)}
+a.pic{padding:12px 12px 20px}
+.pic img{display:block;width:100%;height:auto;border-radius:5px;margin-bottom:14px;border:1px solid var(--line)}
+a.pic b{font-size:21px}
+a.pic span{font-size:14.5px;line-height:1.45;display:block}
+@media(max-width:760px){.three{grid-template-columns:1fr}}
 @media(max-width:600px){.grid{grid-template-columns:1fr}}
 </style>
 </head>
@@ -28,9 +36,16 @@ a.card b{display:block;font:400 24px Georgia,serif;margin-bottom:6px}
 <main>
  <picture class="brand"><source media="(prefers-color-scheme:dark)" srcset="under-the-sun/img/logo-dark.webp" width="640" height="331"><img src="under-the-sun/img/logo-top.webp" width="664" height="355" alt="Solar Merchants"></picture>
  <h1>Solar Merchants website samples</h1>
- <p>Four design directions by Kesar Technolab. These are samples, not the live site, and the quote forms send nothing.</p>
+ <p>Seven design directions by Kesar Technolab. These are samples, not the live site, and the quote forms send nothing.</p>
+ <h2>New: three home pages in three layouts</h2>
+ <div class="grid three">
+  <a class="card pic" href="sunrise/"><img src="thumbs/sunrise.webp" width="720" height="432" alt=""><b>E: Sunrise</b><span>One full-width photo, a quote starter over it, warm navy and yellow.</span></a>
+  <a class="card pic" href="open-sky/"><img src="thumbs/open-sky.webp" width="720" height="432" alt=""><b>F: Open Sky</b><span>A drawn illustration, tiles to choose from, and a day-on-your-roof tool.</span></a>
+  <a class="card pic" href="after-dark/"><img src="thumbs/after-dark.webp" width="720" height="432" alt=""><b>G: After Dark</b><span>A dark page with the quote form in the first screen.</span></a>
+ </div>
+ <h2>Earlier samples</h2>
  <div class="grid">
-  <a class="card wide" href="ledger/"><b>D: The Ledger</b><span>New. Every claim sits beside its source: a quote you can read line by line, one home through 24 hours, and the dated battery discount. Home page only, for review.</span></a>
+  <a class="card wide" href="ledger/"><b>D: The Ledger</b><span>Every claim sits beside its source: a quote you can read line by line, one home through 24 hours, and the dated battery discount. Home page only, for review.</span></a>
   <a class="card new" href="under-the-sun/"><img src="under-the-sun/img/chooser.webp" width="1200" height="500" alt=""><b>C: Under the Sun</b><span>One house through one day, with a system planner and the full battery rebate schedule. All 32 pages.</span></a>
   <a class="card" href="daylight/"><b>A: Daylight</b><span>Editorial and minimal, photography first.</span></a>
   <a class="card" href="bold/"><b>B: Bold</b><span>Bold and modern, with big type and motion.</span></a>
