@@ -180,7 +180,7 @@ h2{font-size:clamp(1.8rem,3.8vw,2.8rem)}
 .pill{display:inline-flex;align-items:center;gap:8px;background:var(--t-sun);color:var(--t-ink);font-weight:600;font-size:.9rem;padding:6px 14px 6px 10px;border-radius:99px;margin-bottom:18px}
 .pill .ic{color:#B36B00}
 .hero h1{font-size:clamp(2.4rem,6.4vw,4.4rem);letter-spacing:-.03em;line-height:1.04}
-.hl{background:linear-gradient(transparent 62%,var(--i-sun) 62%,var(--i-sun) 92%,transparent 92%);padding-inline:.06em}
+.hl{text-decoration:underline;text-decoration-color:var(--i-sun);text-decoration-thickness:.16em;text-underline-offset:.1em;text-decoration-skip-ink:none}
 .hero-lead{font-size:clamp(1.05rem,1.5vw,1.22rem);color:var(--muted);margin:18px 0 24px;max-width:50ch}
 .hero .starter{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;box-shadow:var(--card-shadow);max-width:480px}
 .hero .starter-in input{border-radius:99px;padding-inline:20px}
