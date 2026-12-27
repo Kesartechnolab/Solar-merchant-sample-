@@ -16,6 +16,9 @@ p{text-wrap:pretty}
 :focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:4px}
 .wrap{width:100%;max-width:1200px;margin-inline:auto;padding-inline:20px}
 @media (min-width:760px){.wrap{padding-inline:32px}}
+/* Columns may shrink below the natural width of what they hold, so a form field can never push a phone page sideways. */
+[class$="-grid"]>*{min-width:0}
+.starter-in input{width:100%}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .skip{position:absolute;left:12px;top:-60px;z-index:50;background:var(--main);color:var(--main-ink);padding:10px 16px;border-radius:8px;font-weight:700}
 .skip:focus{top:12px}
@@ -78,6 +81,8 @@ p{text-wrap:pretty}
 .qf-errors{border:2px solid var(--err);border-radius:12px;padding:12px 14px;margin-bottom:16px;font-size:.92rem}
 .qf-errors p{font-weight:700;margin-bottom:4px}
 .qf-errors-list a{display:block;color:var(--err);padding:4px 0;font-weight:600}
+.qf-done,.qf-errors{scroll-margin-top:100px}
+.faq-q{flex:1}
 .qf-done-title{font-family:var(--head-font);font-size:1.3rem;font-weight:700;margin-bottom:8px}
 .qf-list{margin:16px 0;border-top:1px solid var(--line)}
 .qf-list div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--line)}
@@ -129,7 +134,7 @@ thead th{font-weight:700;font-size:.84rem}
 :root{
   color-scheme:light dark;
   --font:"Jakarta",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--head-font:var(--font);
-  --bg:#FFFCF6;--ink:#0E2238;--muted:#48586A;--card:#FFFFFF;--field:#FFFFFF;--line:#EADFCB;--line-strong:#B9AD96;
+  --bg:#FFFCF6;--ink:#0E2238;--muted:#48586A;--card:#FFFFFF;--field:#FFFFFF;--line:#EADFCB;--line-strong:#857A66;
   --cream:#FFF3DC;--navy:#0E2238;--navy-ink:#F6F1E7;--navy-muted:#B9C4D0;--sun:#FFC02E;--flame:#E8590C;
   --main:#FFC02E;--main-ink:#0E2238;--main-hover:#FFCE5C;--main-shadow:rgba(232,140,12,.32);
   --pick:#0E2238;--pick-ink:#FFFFFF;--focus:#1D5FD1;--err:#B3261E;--hover:rgba(14,34,56,.07);--star:#E8A100;

@@ -16,6 +16,9 @@ p{text-wrap:pretty}
 :focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:4px}
 .wrap{width:100%;max-width:1200px;margin-inline:auto;padding-inline:20px}
 @media (min-width:760px){.wrap{padding-inline:32px}}
+/* Columns may shrink below the natural width of what they hold, so a form field can never push a phone page sideways. */
+[class$="-grid"]>*{min-width:0}
+.starter-in input{width:100%}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .skip{position:absolute;left:12px;top:-60px;z-index:50;background:var(--main);color:var(--main-ink);padding:10px 16px;border-radius:8px;font-weight:700}
 .skip:focus{top:12px}
@@ -78,6 +81,8 @@ p{text-wrap:pretty}
 .qf-errors{border:2px solid var(--err);border-radius:12px;padding:12px 14px;margin-bottom:16px;font-size:.92rem}
 .qf-errors p{font-weight:700;margin-bottom:4px}
 .qf-errors-list a{display:block;color:var(--err);padding:4px 0;font-weight:600}
+.qf-done,.qf-errors{scroll-margin-top:100px}
+.faq-q{flex:1}
 .qf-done-title{font-family:var(--head-font);font-size:1.3rem;font-weight:700;margin-bottom:8px}
 .qf-list{margin:16px 0;border-top:1px solid var(--line)}
 .qf-list div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--line)}
@@ -129,8 +134,8 @@ thead th{font-weight:700;font-size:.84rem}
 :root{
   color-scheme:light dark;
   --font:"Outfit",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--head-font:var(--font);
-  --bg:#F5F9FF;--ink:#13243D;--muted:#4B5B73;--card:#FFFFFF;--field:#FFFFFF;--line:#DCE5F2;--line-strong:#9FB0C8;
-  --green:#2F7D32;--leaf:#57B33E;--blue:#3A57C4;--t-green:#E3F4DC;--t-blue:#E3E9FC;--t-sun:#FFF0CC;--t-ink:#13243D;
+  --bg:#F5F9FF;--ink:#13243D;--muted:#4B5B73;--card:#FFFFFF;--field:#FFFFFF;--line:#DCE5F2;--line-strong:#6C7E99;
+  --green:#28702C;--leaf:#57B33E;--blue:#3A57C4;--t-green:#E3F4DC;--t-blue:#E3E9FC;--t-sun:#FFF0CC;--t-ink:#13243D;
   --main:#13243D;--main-ink:#FFFFFF;--main-hover:#22395C;--main-shadow:rgba(19,36,61,.22);
   --pick:#3A57C4;--pick-ink:#FFFFFF;--focus:#B4491A;--err:#B3261E;--hover:rgba(19,36,61,.06);--star:#E8A100;
   --ribbon:#13243D;--ribbon-ink:#EAF0FA;--foot:#0F1C30;--foot-ink:#E6ECF5;--foot-line:#27374F;
@@ -220,7 +225,7 @@ h2{font-size:clamp(1.8rem,3.8vw,2.8rem)}
 .path-points .ic{margin-top:3px}
 .path-foot{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:auto}
 .path-foot img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:4px solid var(--card)}
-.btn-ink{background:var(--main);color:var(--main-ink);min-height:46px;padding:10px 18px}
+.btn-ink{background:var(--main);color:var(--main-ink);min-height:46px;padding:10px 18px;white-space:nowrap}
 .btn-ink:hover{background:var(--main-hover)}
 /* Day tool */
 .day{background:var(--card);border-block:1px solid var(--line)}

@@ -16,6 +16,9 @@ p{text-wrap:pretty}
 :focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:4px}
 .wrap{width:100%;max-width:1200px;margin-inline:auto;padding-inline:20px}
 @media (min-width:760px){.wrap{padding-inline:32px}}
+/* Columns may shrink below the natural width of what they hold, so a form field can never push a phone page sideways. */
+[class$="-grid"]>*{min-width:0}
+.starter-in input{width:100%}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .skip{position:absolute;left:12px;top:-60px;z-index:50;background:var(--main);color:var(--main-ink);padding:10px 16px;border-radius:8px;font-weight:700}
 .skip:focus{top:12px}
@@ -78,6 +81,8 @@ p{text-wrap:pretty}
 .qf-errors{border:2px solid var(--err);border-radius:12px;padding:12px 14px;margin-bottom:16px;font-size:.92rem}
 .qf-errors p{font-weight:700;margin-bottom:4px}
 .qf-errors-list a{display:block;color:var(--err);padding:4px 0;font-weight:600}
+.qf-done,.qf-errors{scroll-margin-top:100px}
+.faq-q{flex:1}
 .qf-done-title{font-family:var(--head-font);font-size:1.3rem;font-weight:700;margin-bottom:8px}
 .qf-list{margin:16px 0;border-top:1px solid var(--line)}
 .qf-list div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--line)}
@@ -232,10 +237,12 @@ h2{font-size:clamp(2rem,4.6vw,3.4rem)}
 .apts-a{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--card-radius)}
 .apts-b{position:absolute;left:0;bottom:0;width:44%;aspect-ratio:1;object-fit:cover;border-radius:var(--card-radius);border:5px solid var(--bg)}
 .blds-wrap{margin-top:26px;max-width:560px}
-.blds{width:100%;height:auto}
-.blds .b-name{fill:var(--ink);font-family:var(--font);font-size:15px;font-weight:600}
-.blds .b-kw{fill:var(--muted);font-family:var(--font);font-size:14px;font-weight:600}
-.blds .b-bar{fill:var(--amber)}
+.blds{display:grid;gap:10px}
+.blds li{display:grid;grid-template-columns:6.4em 1fr 4.8em;align-items:center;gap:12px}
+.blds .b-name{font-weight:600}
+.blds .b-kw{color:var(--muted);font-weight:600;font-size:.92rem;text-align:right;font-variant-numeric:tabular-nums}
+.blds .b-bar{width:100%;height:12px;border-radius:6px;overflow:hidden;background:var(--line)}
+.blds .b-bar rect{fill:var(--amber)}
 .blds-total{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted)}
 .blds-total b{font-family:var(--head-font);font-weight:400;font-size:1.8rem;color:var(--amber);margin-right:8px}
 /* Steps */
