@@ -14,7 +14,7 @@
     '.lift-card', '.small', '.todo', '.tbl', '.duo-pic', '.duo-text', '.contact-card', '.blk-note', '.sol-pic', '.sol-text', '.day-grid',
     '.quote-aside', '.prose p', '.why-more', '.links-h'].join(',');
   var GROUPS = ['.svc', '.svc-slim', '.trust-grid', '.why-list', '.band-grid', '.steps-row', '.faq-list', '.tiles', '.paths',
-    '.yrs', '.bento', '.line', '.get-list', '.faq-cols', '.stats-grid', '.trio', '.reel',
+    '.yrs', '.bento', '.line', '.get-list', '.faq-cols', '.stats-grid', '.trio', '.quad', '.idx', '.reel',
     '.rows', '.cols', '.stage-list', '.link-cards', '.pgal', '.pstats-grid', '.sol-more', '.prod-grid'].join(',');
   var STEP = 70, MAX_STEPS = 6, DURATION = 900;
 
