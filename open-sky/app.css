@@ -293,18 +293,17 @@ h2{font-size:clamp(1.8rem,3.8vw,2.8rem)}
 .quote-side h2{font-size:clamp(1.6rem,3vw,2.2rem);margin-bottom:10px}
 .quote-phone{display:inline-flex;align-items:center;gap:10px;font-size:clamp(1.8rem,4vw,2.6rem);font-weight:700;text-decoration:none;color:var(--blue);margin:4px 0 8px}
 .quote-side .hero-facts{flex-direction:column;gap:8px}
-/* Full site: this sample keeps its light look on inner pages, so the parts that are dark elsewhere are tinted here. */
-.btn-glass{background:transparent;border-color:var(--line-strong);color:var(--ink)}
-.btn-glass:hover{background:var(--hover)}
-.phero .kicker{color:var(--green);background:var(--card)}
-.phero-flag{border-color:var(--blue);color:var(--blue)}
-.pstats dt{color:var(--blue)}
-.cta-band{background:var(--t-green)}
-.cta-band p{color:var(--t-ink)}
-.foot .site-map{color:var(--foot-ink)}
-.apt-line a,.stories a{font-weight:700}
-.day{background:var(--card);border-block:1px solid var(--line)}
-.prod{background:var(--bg)}
+/* Full site: this sample keeps its light look on inner pages, so the parts that are dark elsewhere are tinted here.
+   The shared inner-page styles are served after this file, so each rule here is scoped to the body class to win. */
+.s-f .btn-glass{background:var(--card);border-color:var(--line-strong);color:var(--ink)}
+.s-f .btn-glass:hover{background:var(--hover)}
+.s-f .phero .kicker{color:var(--green);background:var(--card)}
+.s-f .phero-flag{border-color:var(--blue);color:var(--blue)}
+.s-f .pstats dt{color:var(--blue)}
+.s-f .cta-band{background:var(--t-green)}
+.s-f .cta-band p{color:var(--t-ink)}
+.s-f .apt-line a,.s-f .stories a{font-weight:700}
+.s-f .day{background:var(--card);border-block:1px solid var(--line)}
 
 /* Parts shared by every page of a full sample: the inner pages, and the home page sections the client brief asks for.
    Colours, type and corner sizes come from each sample's own variables, so one set of parts takes three looks. */
