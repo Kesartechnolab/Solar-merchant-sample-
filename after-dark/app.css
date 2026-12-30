@@ -268,3 +268,95 @@ h2{font-size:clamp(2rem,4.6vw,3.4rem)}
 .cta-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:28px}
 .btn-line{border-color:var(--line-strong);color:var(--ink)}
 .btn-line:hover{border-color:var(--amber);color:var(--amber)}
+
+/* Motion shared by samples E, F and G. Every rule here sits behind .motion, which the page only gets when
+   scripts run, the browser can tell what is on screen, and the reader has not asked for less motion.
+   Looping and scroll-tied motion uses only position, size and opacity, so phones can draw it cheaply.
+   Nothing is hidden by a rule that could be left on if an animation failed to start: hidden states belong to .rv,
+   which the motion script adds and always removes. */
+@keyframes rise{from{opacity:0;transform:translateY(.55em)}to{opacity:1;transform:none}}
+@keyframes fade-up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes settle-in{from{scale:1.12}to{scale:1}}
+@keyframes bar-up{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes drift{from{translate:0 0}to{translate:0 3.5%}}
+@keyframes float-up{from{translate:0 22px}to{translate:0 -22px}}
+@keyframes grow-x{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+/* First screen: the headline arrives word by word, then the lines under it. */
+.w{display:inline-block}
+.motion .hero h1 .w{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+.motion .hero h1 .d1{animation-delay:.07s}.motion .hero h1 .d2{animation-delay:.14s}.motion .hero h1 .d3{animation-delay:.21s}
+.motion .hero h1 .d4{animation-delay:.28s}.motion .hero h1 .d5{animation-delay:.35s}.motion .hero h1 .d6{animation-delay:.42s}
+.motion .hero h1 .d7{animation-delay:.49s}.motion .hero h1 .d8{animation-delay:.56s}
+.motion .hero .eyebrow,.motion .hero .pill{animation:fade-up .6s ease-out both}
+.motion .hero .hero-lead{animation:fade-up .7s .45s ease-out both}
+.motion .hero .hero-cta,.motion .hero .starter,.motion .hero .hero-facts{animation:fade-up .7s .6s ease-out both}
+.motion .hero .hero-facts{animation-delay:.75s}
+.motion .hero-img{animation:settle-in 2.6s cubic-bezier(.2,.7,.2,1) both}
+/* Parts further down wait, then rise into place. The script adds .rv only to parts below the first screen. */
+.motion .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease-out,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
+.motion .rv.in{opacity:1;transform:none}
+.motion .reel>.rv{transform:translateX(48px)}
+.motion .reel>.rv.in{transform:none}
+@media (max-width:719.98px){.motion .rv{transform:translateY(18px)}}
+/* Charts draw themselves when they arrive. */
+.motion .rv .bars rect{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0);transition:transform .75s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
+.motion .rv.in .bars rect{transform:scaleY(1)}
+.motion .rv .bars .v{opacity:0;transition:opacity .5s 1s}
+.motion .rv.in .bars .v{opacity:1}
+.motion .rv .stairs .law{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s .25s ease-in-out}
+.motion .rv.in .stairs .law{stroke-dashoffset:0}
+.motion .rv .stairs .area,.motion .rv .stairs .prop,.motion .rv .stairs .end{opacity:0;transition:opacity .7s 1.5s}
+.motion .rv.in .stairs .area,.motion .rv.in .stairs .prop,.motion .rv.in .stairs .end{opacity:1}
+.motion .rv .b-bar rect{transform-box:fill-box;transform-origin:0 50%;transform:scaleX(0);transition:transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
+.motion .rv.in .b-bar rect{transform:scaleX(1)}
+.motion .chart svg rect{transform-box:fill-box;transform-origin:50% 100%;animation:bar-up .45s cubic-bezier(.2,.7,.2,1) both}
+/* The header tightens after the first scroll. */
+.motion .head{transition:box-shadow .3s ease}
+.motion .head.scrolled{box-shadow:0 8px 28px rgba(0,0,0,.14)}
+/* Small answers to the pointer. */
+.motion .btn .ic,.motion .more .ic,.motion .link .ic{transition:translate .2s ease}
+.motion .btn:hover .ic:last-child,.motion .more:hover .ic,.motion .link:hover .ic{translate:4px 0}
+.motion .nav a{background-image:linear-gradient(currentColor,currentColor);background-repeat:no-repeat;background-position:12px calc(100% - 6px);background-size:0 2px;transition:background-size .25s ease,background-color .15s ease}
+.motion .nav a:hover{background-size:calc(100% - 24px) 2px}
+/* Answers open smoothly where the browser can do it. */
+@supports (interpolate-size:allow-keywords){
+  .motion{interpolate-size:allow-keywords}
+  .motion .faq-item::details-content{block-size:0;overflow:clip;transition:block-size .35s ease,content-visibility .35s allow-discrete}
+  .motion .faq-item[open]::details-content{block-size:auto}
+}
+/* Depth tied to the scroll position, drawn by the browser itself. Left out on phones and where it is not supported. */
+@supports (animation-timeline:view()){
+  @media (min-width:760px){
+    .motion .hero-img{animation:settle-in 2.6s cubic-bezier(.2,.7,.2,1) both,drift linear both;animation-timeline:auto,scroll(root);animation-range:normal,0px 100vh}
+    .motion .why-b,.motion .apts-b{animation:float-up linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
+  }
+  .motion body::before{content:"";position:fixed;left:0;top:0;z-index:60;width:100%;height:3px;background:var(--main);transform-origin:0 50%;animation:grow-x linear both;animation-timeline:scroll(root)}
+}
+@media print{.motion .rv,.motion .hero h1 .w{opacity:1!important;transform:none!important;animation:none!important}}
+
+/* After Dark only. Slower and quieter, to suit the page. */
+.motion .hero .qf{animation:fade-up .9s .5s cubic-bezier(.2,.7,.2,1) both}
+.motion .hero .rv.qf{animation:none}
+.motion .hero .hero-tag{animation:fade-up .7s .9s ease-out both}
+.motion .kicker::before{transition:width .6s .2s ease}
+.motion .kicker.rv::before{width:0}
+.motion .kicker.rv.in::before{width:28px}
+.motion .rv.zig-pic{transform:translateX(-44px)}
+.motion .zig-row:nth-child(even) .rv.zig-pic{transform:translateX(44px)}
+.motion .rv.zig-pic.in,.motion .zig-row:nth-child(even) .rv.zig-pic.in{transform:none}
+.motion .rv.zig-text{transition-delay:.15s}
+.motion .zig-pic img{transition:scale .6s ease}
+.motion .zig-pic:hover img{scale:1.03}
+.motion .trio .rv .trio-n{color:var(--amber);transition:color .8s ease;transition-delay:calc(var(--d,0ms) + .5s)}
+.motion .trio .rv.in .trio-n{color:transparent}
+.motion .cta h2{transition:letter-spacing .9s ease,opacity .7s ease-out,transform .8s cubic-bezier(.2,.7,.2,1)}
+.motion .cta h2.rv{letter-spacing:.04em}
+.motion .cta h2.rv.in{letter-spacing:-.01em}
+/* Each photograph is uncovered from one side as its row arrives. */
+.motion .rv.zig-pic img{clip-path:inset(0 100% 0 0);transition:clip-path 1.1s cubic-bezier(.2,.7,.2,1) .1s,scale .6s ease}
+.motion .zig-row:nth-child(even) .rv.zig-pic img{clip-path:inset(0 0 0 100%)}
+.motion .rv.zig-pic.in img,.motion .zig-row:nth-child(even) .rv.zig-pic.in img{clip-path:inset(0)}
+.motion .rv.zig-pic::after{opacity:0;transition:opacity .6s .8s}
+.motion .rv.zig-pic.in::after{opacity:.55}
+.motion .stats-grid .rv dt{letter-spacing:.06em;transition:letter-spacing 1s ease;transition-delay:var(--d,0ms)}
+.motion .stats-grid .rv.in dt{letter-spacing:0}
