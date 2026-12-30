@@ -47,22 +47,25 @@
     el.classList.remove('rv', 'in');
     el.style.removeProperty('--d');
   }
+  function arrive(el, atOnce) {
+    /* The part moves from wherever it is to its resting place. It never jumps, so a press that is already under way still lands on it. */
+    if (el.classList.contains('in')) { return; }
+    seen.unobserve(el);
+    if (atOnce) { setDelay(el, 0); }
+    el.classList.add('in');
+    var slow = el.querySelector('svg.bars, svg.stairs, .blds') || el.classList.contains('zig-pic') || el.classList.contains('svc-card');
+    var wait = DURATION + (parseInt(el.style.getPropertyValue('--d'), 10) || 0) + (slow ? 1600 : 0);
+    window.setTimeout(function () { settle(el); }, wait);
+  }
   var seen = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (!entry.isIntersecting) { return; }
-      var el = entry.target;
-      seen.unobserve(el);
-      el.classList.add('in');
-      var wait = DURATION + (parseInt(el.style.getPropertyValue('--d'), 10) || 0) + (el.querySelector('svg.bars, svg.stairs, .blds') || el.classList.contains('zig-pic') || el.classList.contains('svc-card') ? 1600 : 0);
-      window.setTimeout(function () { settle(el); }, wait);
-    });
+    entries.forEach(function (entry) { if (entry.isIntersecting) { arrive(entry.target, false); } });
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0 });
   targets.forEach(function (el) { seen.observe(el); });
 
-  /* Keyboard users can reach a part before it has scrolled into view. It must be visible the moment it has focus. */
+  /* Keyboard users can reach a part before it has scrolled into view. It starts to arrive the moment it has focus, without waiting its turn. */
   doc.addEventListener('focusin', function (e) {
     var el = e.target && e.target.closest ? e.target.closest('.rv') : null;
-    while (el) { seen.unobserve(el); settle(el); el = el.parentElement ? el.parentElement.closest('.rv') : null; }
+    while (el) { arrive(el, true); el = el.parentElement ? el.parentElement.closest('.rv') : null; }
   });
 
   /* Figures count up once, then show exactly the text they started with. */
