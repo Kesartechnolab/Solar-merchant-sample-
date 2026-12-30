@@ -113,7 +113,7 @@
       head.classList.toggle('scrolled', !entries[0].isIntersecting);
     }, { threshold: 0 }).observe(ribbon);
   }
-  var scene = doc.querySelector('.hero-art');
+  var scene = doc.querySelector('.scene-box, .hero-art');
   if (scene) {
     new IntersectionObserver(function (entries) {
       scene.classList.toggle('live', entries[0].isIntersecting);
