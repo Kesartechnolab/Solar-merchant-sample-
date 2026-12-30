@@ -11,9 +11,11 @@
   var SINGLE = ['main section:not(.hero) h2', '.kicker', '.lead', '.topics-h', '.rebate-chart', '.panel', '.why-pics', '.apts-pics',
     '.get', '.day-controls', '.day-out', '.reviews', '.qf', '.quote-pitch', '.quote-side', '.also', '.apt-line', '.blds-wrap',
     '.blds-total', '.makers', '.makers-row', '.legend', '.cta-btns', '.rebate-cta', '.zig-pic', '.zig-text', '.work-btns',
-    '.lift-card', '.small'].join(',');
+    '.lift-card', '.small', '.todo', '.tbl', '.duo-pic', '.duo-text', '.contact-card', '.blk-note', '.sol-pic', '.sol-text', '.day-grid',
+    '.quote-aside', '.prose p', '.why-more', '.links-h'].join(',');
   var GROUPS = ['.svc', '.svc-slim', '.trust-grid', '.why-list', '.band-grid', '.steps-row', '.faq-list', '.tiles', '.paths',
-    '.yrs', '.bento', '.line', '.get-list', '.faq-cols', '.stats-grid', '.trio', '.reel'].join(',');
+    '.yrs', '.bento', '.line', '.get-list', '.faq-cols', '.stats-grid', '.trio', '.reel',
+    '.rows', '.cols', '.stage-list', '.link-cards', '.pgal', '.pstats-grid', '.sol-more', '.prod-grid'].join(',');
   var STEP = 70, MAX_STEPS = 6, DURATION = 900;
 
   var viewH = window.innerHeight || root.clientHeight || 0;
@@ -53,7 +55,7 @@
     seen.unobserve(el);
     if (atOnce) { setDelay(el, 0); }
     el.classList.add('in');
-    var slow = el.querySelector('svg.bars, svg.stairs, .blds') || el.classList.contains('zig-pic') || el.classList.contains('svc-card');
+    var slow = el.querySelector('svg.bars, svg.stairs, .blds') || el.classList.contains('zig-pic') || el.classList.contains('svc-card') || el.classList.contains('sol-pic') || el.classList.contains('duo-pic');
     var wait = DURATION + (parseInt(el.style.getPropertyValue('--d'), 10) || 0) + (slow ? 1600 : 0);
     window.setTimeout(function () { settle(el); }, wait);
   }
@@ -94,7 +96,7 @@
     show(0);
     window.requestAnimationFrame(frame);
   }
-  var counters = $all('.band dt, .stats dt');
+  var counters = $all('.band dt, .stats dt, .pstats dt');
   if (counters.length && typeof window.requestAnimationFrame === 'function') {
     var counted = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {

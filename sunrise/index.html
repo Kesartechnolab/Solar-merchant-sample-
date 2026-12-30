@@ -13,6 +13,7 @@
 <link rel="preload" href="font/jakarta.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="app.css">
 <script src="first.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Solar Merchants","legalName":"Solar Merchants Group Pty Ltd","telephone":"1800 849 005","foundingDate":"2013","areaServed":["Victoria","New South Wales"]}</script>
 </head>
 <body class="s-e">
 <a class="skip" href="#main">Skip to the main content</a>
@@ -25,17 +26,18 @@
 </a>
 <button class="nav-btn" type="button" id="nav-btn" aria-expanded="false" aria-controls="nav" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span></button>
 <nav id="nav" class="nav" aria-label="Main">
-<a href="#services">What we install</a>
-<a href="#why">Why us</a>
-<a href="#rebate">Battery discount</a>
-<a href="#work">Our work</a>
-<a href="#faq">Questions</a>
+<a href="residential-solar/">Residential</a>
+<a href="commercial-solar/">Commercial</a>
+<a href="solar-batteries/">Batteries</a>
+<a href="solar-panels/">Products</a>
+<a href="about-us/">About</a>
+<a href="guides/">Resources</a>
+<a href="contact/">Contact</a>
 </nav>
-<a class="head-phone" href="tel:1800849005"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3h4l1.5 5-2.2 1.5a11 11 0 0 0 5.2 5.2L16 12.5l5 1.5v4a2 2 0 0 1-2 2C10.7 20 4 13.3 4 5a2 2 0 0 1 2-2z"/></svg><span>1800 849 005</span></a>
-<a class="btn btn-main head-cta" href="#quote">Free quote</a>
+<a class="head-phone" href="tel:1800849005" data-track="call"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3h4l1.5 5-2.2 1.5a11 11 0 0 0 5.2 5.2L16 12.5l5 1.5v4a2 2 0 0 1-2 2C10.7 20 4 13.3 4 5a2 2 0 0 1 2-2z"/></svg><span>1800 849 005</span></a>
+<a class="btn btn-main head-cta" href="get-a-quote/" data-track="quote-open">Get a quote</a>
 </div>
 </header>
-<p class="promo"><a href="#rebate"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="7" width="16" height="10" rx="2"/><path d="M21 10.5v3M7 10v4M11 10v4"/></svg><span>The federal battery discount steps down through to 2030. <b>See every date</b></span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
 <main id="main">
 <section class="hero" id="top">
 <img class="hero-img" src="img/house-dawn-1500.webp" srcset="img/house-dawn-1500.webp 1500w, img/house-dawn-2360.webp 2360w" sizes="100vw" width="2360" height="1322" alt="" fetchpriority="high">
@@ -43,7 +45,7 @@
 <p class="eyebrow">Solar, batteries and apartment solar in Victoria and New South Wales</p>
 <h1><span class="w d0">Make</span> <span class="w d1">more</span> <span class="w d2">of</span> <span class="w d3">every</span> <span class="w d4">sunrise.</span></h1>
 <p class="hero-lead">Solar Merchants designs and installs solar and battery systems for homes, apartment buildings and businesses. Founded in Victoria in 2013.</p>
-<p class="hero-cta"><a class="btn btn-main" href="#quote">Get a free quote</a><a class="btn btn-glass" href="tel:1800849005"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3h4l1.5 5-2.2 1.5a11 11 0 0 0 5.2 5.2L16 12.5l5 1.5v4a2 2 0 0 1-2 2C10.7 20 4 13.3 4 5a2 2 0 0 1 2-2z"/></svg>Call 1800 849 005</a></p>
+<p class="hero-cta"><a class="btn btn-main" href="#solutions">Explore solar solutions</a><a class="btn btn-glass" href="#quote" data-track="quote-open">Get a personalised quote</a></p>
 </div>
 <p class="hero-tag">Concept image, not a Solar Merchants job</p>
 </section>
@@ -70,36 +72,139 @@
 <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="9" r="5.5"/><path d="m9.7 9 1.6 1.6 3-3.2M8.5 13.8 7 21l5-2.5 5 2.5-1.5-7.2"/></svg><p>Licence <b>316732C</b></p></li>
 </ul>
 </section>
-<section class="sec" id="services">
+<section class="sec" id="solutions">
 <div class="wrap">
-<p class="kicker">What we install</p>
+<p class="kicker">Solar solutions</p>
 <h2>Solar for every kind of roof.</h2>
-<ul class="svc">
-<li class="svc-card">
-<img src="img/house-brick-s.webp" srcset="img/house-brick-s.webp 800w, img/house-brick.webp 1200w" sizes="(min-width: 900px) 25vw, (min-width: 560px) 50vw, 100vw" width="1200" height="900" alt="Brick home with solar panels on a tiled roof" loading="lazy" decoding="async">
-<div class="svc-body"><h3>Home solar</h3><p>A system drawn for your roofline and the way your household uses power.</p>
-<a class="more" href="#quote" data-kind="home">Quote this<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="vh"> for home solar</span></a></div>
+<ol class="sol">
+<li class="sol-row">
+<div class="sol-pic"><img src="img/house-brick-s.webp" srcset="img/house-brick-s.webp 800w, img/house-brick.webp 1200w" sizes="(min-width: 900px) 50vw, 100vw" width="1200" height="900" alt="Brick home with solar panels on a tiled roof" loading="lazy" decoding="async"></div>
+<div class="sol-text"><p class="sol-n" aria-hidden="true">01</p><h3>Home solar</h3><p class="sol-lead">A system drawn for your roofline and the way your household uses power.</p>
+<ul class="tick-list"><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Designed for your roof, not picked from a list</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Tier 1 panels and inverters</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Solar analytics, so you can see what the roof makes</span></li></ul>
+<p class="sol-links"><a class="btn btn-quiet" href="residential-solar/">More on home solar</a><a class="more" href="#quote" data-kind="home">Quote this<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="vh"> for home solar</span></a></p></div>
 </li>
-<li class="svc-card">
-<img src="img/strata-roof-s.webp" srcset="img/strata-roof-s.webp 800w, img/strata-roof.webp 1080w" sizes="(min-width: 900px) 25vw, (min-width: 560px) 50vw, 100vw" width="1080" height="608" alt="Rows of solar panels on an apartment building roof" loading="lazy" decoding="async">
-<div class="svc-body"><h3>Apartment solar</h3><p>One rooftop system shared between the units of a building, using SolShare.</p>
-<a class="more" href="#quote" data-kind="apartment">Quote this<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="vh"> for apartment solar</span></a></div>
+<li class="sol-row">
+<div class="sol-pic"><img src="img/commercial-rail-s.webp" srcset="img/commercial-rail-s.webp 800w, img/commercial-rail.webp 1080w" sizes="(min-width: 900px) 50vw, 100vw" width="1080" height="486" alt="Solar array on a commercial metal roof beside a rail line" loading="lazy" decoding="async"></div>
+<div class="sol-text"><p class="sol-n" aria-hidden="true">02</p><h3>Commercial solar</h3><p class="sol-lead">Power made in trading hours, managed by an in-house commercial team.</p>
+<ul class="tick-list"><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>In-house commercial solar specialists</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Meter change coordination included in the price</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Finance available</span></li></ul>
+<p class="sol-links"><a class="btn btn-quiet" href="commercial-solar/">More on commercial solar</a><a class="more" href="#quote" data-kind="business">Quote this<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="vh"> for commercial solar</span></a></p></div>
 </li>
-<li class="svc-card">
-<img src="img/commercial-rail-s.webp" srcset="img/commercial-rail-s.webp 800w, img/commercial-rail.webp 1080w" sizes="(min-width: 900px) 25vw, (min-width: 560px) 50vw, 100vw" width="1080" height="486" alt="Solar array on a commercial metal roof beside a rail line" loading="lazy" decoding="async">
-<div class="svc-body"><h3>Commercial solar</h3><p>Power made in trading hours, managed by an in-house commercial team.</p>
-<a class="more" href="#quote" data-kind="business">Quote this<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="vh"> for commercial solar</span></a></div>
+<li class="sol-row">
+<div class="sol-pic"><img src="img/battery-dusk-s.webp" srcset="img/battery-dusk-s.webp 860w, img/battery-dusk.webp 1600w" sizes="(min-width: 900px) 50vw, 100vw" width="1600" height="891" alt="Home battery and inverter on an outside wall at dusk" loading="lazy" decoding="async"><p class="tag">Concept image</p></div>
+<div class="sol-text"><p class="sol-n" aria-hidden="true">03</p><h3>Batteries and hybrid</h3><p class="sol-lead">Store what the roof makes in the day and use it after dark.</p>
+<ul class="tick-list"><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Added to new or existing solar</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Hybrid systems that keep working with the grid</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Government incentives handled for you</span></li></ul>
+<p class="sol-links"><a class="btn btn-quiet" href="solar-batteries/">More on batteries and hybrid</a><a class="more" href="#quote" data-kind="home">Quote this<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="vh"> for batteries and hybrid</span></a></p></div>
 </li>
-<li class="svc-card">
-<img src="img/battery-dusk-s.webp" srcset="img/battery-dusk-s.webp 860w, img/battery-dusk.webp 1600w" sizes="(min-width: 900px) 25vw, (min-width: 560px) 50vw, 100vw" width="1600" height="891" alt="Home battery and inverter on an outside wall at dusk" loading="lazy" decoding="async">
-<div class="svc-body"><h3>Batteries and hybrid</h3><p>Store what the roof makes in the day and use it after dark.</p>
-<a class="more" href="#quote" data-kind="home">Quote this<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="vh"> for batteries and hybrid</span></a></div><p class="tag">Concept image</p>
+<li class="sol-row">
+<div class="sol-pic"><img src="img/strata-roof-s.webp" srcset="img/strata-roof-s.webp 800w, img/strata-roof.webp 1080w" sizes="(min-width: 900px) 50vw, 100vw" width="1080" height="608" alt="Rows of solar panels on an apartment building roof" loading="lazy" decoding="async"></div>
+<div class="sol-text"><p class="sol-n" aria-hidden="true">04</p><h3>Apartment solar</h3><p class="sol-lead">One rooftop system shared between the units of a building, using SolShare.</p>
+<ul class="tick-list"><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Certified SolShare installers in Victoria and New South Wales</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>One system, shared between the units</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Eight buildings completed around Melbourne</span></li></ul>
+<p class="sol-links"><a class="btn btn-quiet" href="apartment-solar/">More on apartment solar</a><a class="more" href="#quote" data-kind="apartment">Quote this<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="vh"> for apartment solar</span></a></p></div>
 </li>
+</ol>
+<ul class="sol-more">
+<li><a href="solar-panels/"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16l2 12H2z"/><path d="M9 5 8 17M15 5l1 12M3 11h18M12 17v4M8 21h8"/></svg><span><b>Solar panels</b><span>Tier 1 panels, with manufacturer warranties of up to 25 years.</span></span></a></li>
+<li><a href="solar-inverters/"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="13" r="8"/><path d="M12 13l4-3M7 13h1M16 13h1M12 8v1"/></svg><span><b>Solar inverters</b><span>String inverters, optimisers or a micro-inverter behind every panel.</span></span></a></li>
+<li><a href="ev-charging/" class="held"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="7" width="16" height="10" rx="2"/><path d="M21 10.5v3M7 10v4M11 10v4"/></svg><span><b>EV charging</b><em class="held-flag">To be confirmed</em><span>Page held for Solar Merchants to confirm what it offers.</span></span></a></li>
+<li><a href="residential-solar/#monitoring"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/></svg><span><b>Energy monitoring</b><span>Solar analytics, so you can see what your roof makes and what your home uses.</span></span></a></li>
+<li><a href="solar-batteries/#off-grid"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 19c0-8 5-13 15-14-1 10-6 15-14 14"/><path d="M5 19 13 11"/></svg><span><b>Off-grid systems</b><span>Panels, storage and backup for properties the grid does not reach.</span></span></a></li>
+<li><a href="maintenance/"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 6.5a4 4 0 0 0-5.3 5.3L3.5 17.5l3 3 5.7-5.7a4 4 0 0 0 5.3-5.3l-2.7 2.7-2.3-.7-.7-2.3z"/></svg><span><b>Maintenance and repairs</b><span>Repairs and maintenance from an experienced team, with yearly packages.</span></span></a></li>
 </ul>
-<ul class="svc-slim">
-<li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 19c0-8 5-13 15-14-1 10-6 15-14 14"/><path d="M5 19 13 11"/></svg><div><h3>Off-grid systems</h3><p>Panels, storage and backup for properties the grid does not reach.</p></div></li>
-<li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 6.5a4 4 0 0 0-5.3 5.3L3.5 17.5l3 3 5.7-5.7a4 4 0 0 0 5.3-5.3l-2.7 2.7-2.3-.7-.7-2.3z"/></svg><div><h3>Maintenance and repairs</h3><p>Repairs and maintenance from an experienced team, with yearly packages.</p></div></li>
+</div>
+</section>
+<section class="band" aria-label="Solar Merchants in numbers">
+<dl class="wrap band-grid">
+<div><dt>3,000+</dt><dd>installations<sup class="fn"><a href="#notes" aria-label="Note 1">1</a></sup></dd></div>
+<div><dt>8</dt><dd>apartment buildings sharing one rooftop system<sup class="fn"><a href="#notes" aria-label="Note 1">1</a></sup></dd></div>
+<div><dt>223 kW</dt><dd>of shared apartment solar<sup class="fn"><a href="#notes" aria-label="Note 1">1</a></sup></dd></div>
+<div><dt>25 yrs</dt><dd>the longest manufacturer panel warranty<sup class="fn"><a href="#notes" aria-label="Note 2">2</a></sup></dd></div>
+</dl>
+</section>
+<section class="sec day" id="day">
+<div class="wrap">
+<p class="kicker">Try it</p>
+<h2>See a day on your roof.</h2>
+<p class="lead">Pick a home. The chart shows, hour by hour, where its power comes from. It is a simple sample model, not a quote.</p>
+<div class="day-grid">
+<form id="day-controls" class="day-controls" aria-label="Choose a home to model">
+<fieldset><legend>City</legend><div class="chips">
+<label class="chip"><input type="radio" name="city" value="melbourne" checked><span>Melbourne</span></label>
+<label class="chip"><input type="radio" name="city" value="sydney"><span>Sydney</span></label>
+</div></fieldset>
+<fieldset><legend>Panels</legend><div class="chips">
+<label class="chip"><input type="radio" name="size" value="6.6" checked><span>6.6 kW</span></label>
+<label class="chip"><input type="radio" name="size" value="10"><span>10 kW</span></label>
+<label class="chip"><input type="radio" name="size" value="13.2"><span>13.2 kW</span></label>
+</div></fieldset>
+<fieldset><legend>The home uses</legend><div class="chips">
+<label class="chip"><input type="radio" name="use" value="12"><span>12 kWh a day</span></label>
+<label class="chip"><input type="radio" name="use" value="20" checked><span>20 kWh a day</span></label>
+<label class="chip"><input type="radio" name="use" value="30"><span>30 kWh a day</span></label>
+</div></fieldset>
+<fieldset><legend>Battery</legend><div class="chips">
+<label class="chip"><input type="radio" name="battery" value="0"><span>None</span></label>
+<label class="chip"><input type="radio" name="battery" value="10" checked><span>10 kWh</span></label>
+<label class="chip"><input type="radio" name="battery" value="13.5"><span>13.5 kWh</span></label>
+</div></fieldset>
+<fieldset><legend>Sky</legend><div class="chips">
+<label class="chip"><input type="radio" name="sky" value="average" checked><span>Average day</span></label>
+<label class="chip"><input type="radio" name="sky" value="dull"><span>Dull day</span></label>
+</div></fieldset>
+</form>
+<div class="day-out">
+<div class="chart" id="day-chart"><svg viewBox="0 0 720 300" role="img" aria-labelledby="day-title day-desc" focusable="false"><title id="day-title">How one home is powered across 24 hours</title><desc id="day-desc">The panels make 23.8 kWh and the home uses 20 kWh. 7.6 kWh is used as it is made, 10 kWh comes back from the battery after dark, and 2.4 kWh is bought from the grid. 5.1 kWh is sent to the grid.</desc><line class="grid" x1="46" x2="714" y1="246" y2="246"/><text x="40" y="250" text-anchor="end">0</text><line class="grid" x1="46" x2="714" y1="130" y2="130"/><text x="40" y="134" text-anchor="end">2</text><line class="grid" x1="46" x2="714" y1="14" y2="14"/><text x="40" y="18" text-anchor="end">4</text><rect class="c-batt" x="49.92" y="219.39" width="20" height="26.61"/><rect class="c-batt" x="77.75" y="219.39" width="20" height="26.61"/><rect class="c-batt" x="105.58" y="235.23" width="20" height="10.77"/><rect class="c-grid" x="106.08" y="219.89" width="19" height="14.84"/><rect class="c-grid" x="133.92" y="219.89" width="19" height="25.61"/><rect class="c-grid" x="161.75" y="219.89" width="19" height="25.61"/><rect class="c-grid" x="189.58" y="219.89" width="19" height="25.61"/><rect class="c-direct" x="216.92" y="236.27" width="20" height="9.73"/><rect class="c-grid" x="217.42" y="204.16" width="19" height="31.61"/><rect class="c-direct" x="244.75" y="197.17" width="20" height="48.83"/><rect class="c-grid" x="245.25" y="186.02" width="19" height="10.65"/><rect class="c-direct" x="272.58" y="191.57" width="20" height="54.43"/><rect class="c-direct" x="300.42" y="203.66" width="20" height="42.34"/><rect class="c-direct" x="328.25" y="209.71" width="20" height="36.29"/><rect class="c-direct" x="356.08" y="209.71" width="20" height="36.29"/><rect class="c-direct" x="383.92" y="207.29" width="20" height="38.71"/><rect class="c-direct" x="411.75" y="209.71" width="20" height="36.29"/><rect class="c-direct" x="439.58" y="209.71" width="20" height="36.29"/><rect class="c-direct" x="467.42" y="203.66" width="20" height="42.34"/><rect class="c-direct" x="495.25" y="197.17" width="20" height="48.83"/><rect class="c-batt" x="495.25" y="191.57" width="20" height="5.6"/><rect class="c-direct" x="523.08" y="236.27" width="20" height="9.73"/><rect class="c-batt" x="523.08" y="167.38" width="20" height="68.9"/><rect class="c-batt" x="550.92" y="143.18" width="20" height="102.82"/><rect class="c-batt" x="578.75" y="143.18" width="20" height="102.82"/><rect class="c-batt" x="606.58" y="161.33" width="20" height="84.67"/><rect class="c-batt" x="634.42" y="179.47" width="20" height="66.53"/><rect class="c-batt" x="662.25" y="197.62" width="20" height="48.38"/><rect class="c-batt" x="690.08" y="209.71" width="20" height="36.29"/><path class="l-made" d="M46 246 H46 V246 H73.83 H73.83 V246 H101.67 H101.67 V246 H129.5 H129.5 V246 H157.33 H157.33 V246 H185.17 H185.17 V246 H213 H213 V236.27 H240.83 H240.83 V197.17 H268.67 H268.67 V148.03 H296.5 H296.5 V100.25 H324.33 H324.33 V62.84 H352.17 H352.17 V42.39 H380 H380 V42.39 H407.83 H407.83 V62.84 H435.67 H435.67 V100.25 H463.5 H463.5 V148.03 H491.33 H491.33 V197.17 H519.17 H519.17 V236.27 H547 H547 V246 H574.83 H574.83 V246 H602.67 H602.67 V246 H630.5 H630.5 V246 H658.33 H658.33 V246 H686.17 H686.17 V246 H714"/><line class="axis" x1="46" x2="714" y1="246" y2="246"/><text x="59.92" y="266" text-anchor="middle">12 am</text><text x="143.42" y="266" text-anchor="middle">3 am</text><text x="226.92" y="266" text-anchor="middle">6 am</text><text x="310.42" y="266" text-anchor="middle">9 am</text><text x="393.92" y="266" text-anchor="middle">12 pm</text><text x="477.42" y="266" text-anchor="middle">3 pm</text><text x="560.92" y="266" text-anchor="middle">6 pm</text><text x="644.42" y="266" text-anchor="middle">9 pm</text><text x="46" y="292">kWh in each hour</text></svg></div>
+<ul class="key"><li><span class="sw k-direct"></span>Solar used as it is made</li><li><span class="sw k-batt"></span>From the battery</li><li><span class="sw k-grid"></span>Bought from the grid</li><li><span class="sw k-made"></span>What the panels make</li></ul>
+<dl class="sums">
+<div><dt>Panels make</dt><dd><span id="sum-made">23.8</span> kWh</dd></div>
+<div><dt>Own power used</dt><dd><span id="sum-own">88</span>%</dd></div>
+<div><dt>Bought from grid</dt><dd><span id="sum-grid">2.4</span> kWh</dd></div>
+<div><dt>Sent to grid</dt><dd><span id="sum-export">5.1</span> kWh</dd></div>
+</dl>
+<p class="reading" id="day-reading" aria-live="polite">The panels make 23.8 kWh and the home uses 20 kWh. 7.6 kWh is used as it is made, 10 kWh comes back from the battery after dark, and 2.4 kWh is bought from the grid. 5.1 kWh is sent to the grid.</p>
+<details class="assume"><summary>What this model assumes</summary>
+<ul>
+<li>An average day makes 3.6 kWh per kW of panels in Melbourne and 3.9 in Sydney. These are sample figures to confirm before launch.</li>
+<li>A dull day is taken as 40% of an average day.</li>
+<li>Panels work from 6 am to 6 pm, and the home uses most in the evening.</li>
+<li>90% of what goes into the battery comes back out.</li>
+<li>It shows energy only. It makes no claim about bills or savings.</li>
+</ul></details>
+</div>
+</div>
+</div>
+</section>
+<section class="sec prod" id="products">
+<div class="wrap">
+<p class="kicker">Products</p>
+<h2>What goes on the roof, on the wall and into the evening.</h2>
+<ul class="prod-grid">
+<li><h3>Panels</h3><p>Tier 1 panels, with manufacturer warranties of up to 25 years.<sup class="fn"><a href="#notes" aria-label="Note 2">2</a></sup></p><ul class="brand-list">
+<li>Trina Solar</li>
+<li>REC</li>
+<li>Q CELLS</li>
+<li>Jinko Solar</li>
+<li>LONGi</li>
+</ul><a class="more" href="solar-panels/">Solar panels<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+<li><h3>Inverters</h3><p>String inverters, optimisers or a micro-inverter behind every panel.</p><ul class="brand-list">
+<li>Fronius</li>
+<li>Enphase</li>
+<li>SolarEdge</li>
+<li>SMA</li>
+<li>Sungrow</li>
+<li>GoodWe</li>
+<li>Growatt</li>
+</ul><a class="more" href="solar-inverters/">Solar inverters<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+<li><h3>Batteries</h3><p>Added to new or existing solar. For apartments, SolShare does the sharing.</p><ul class="brand-list">
+<li>Tesla</li>
+<li>sonnen</li>
+<li>Enphase</li>
+<li>BYD</li>
+<li>Alpha-ESS</li>
+<li>LG Chem</li>
+<li>Allume SolShare</li>
+</ul><a class="more" href="solar-batteries/">Solar batteries<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
 </ul>
+<p class="blk-note">Brand names as listed on the public Solar Merchants site. Models, specifications and warranty lengths are to be confirmed by Solar Merchants before any is shown.<sup class="fn"><a href="#notes" aria-label="Note 1">1</a></sup></p>
 </div>
 </section>
 <section class="sec why" id="why">
@@ -112,26 +217,32 @@
 <div>
 <p class="kicker">Why Solar Merchants</p>
 <h2>One team, from the first drawing to the day it switches on.</h2>
-<ul class="why-list">
-<li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 16 16 3l5 5L8 21z"/><path d="m7 12 2 2M10 9l2 2M13 6l2 2"/></svg><div><h3>Custom design</h3><p>Your system is drawn for your roof and your bills.</p></div></li>
-<li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="9" r="5.5"/><path d="m9.7 9 1.6 1.6 3-3.2M8.5 13.8 7 21l5-2.5 5 2.5-1.5-7.2"/></svg><div><h3>Accredited installers</h3><p>Installed by accredited electricians, to Clean Energy Council guidelines.</p></div></li>
-<li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16l2 12H2z"/><path d="M9 5 8 17M15 5l1 12M3 11h18M12 17v4M8 21h8"/></svg><div><h3>Tier 1 products</h3><p>Panels with manufacturer warranties of up to 25 years.<sup class="fn"><a href="#notes" aria-label="Note 2">2</a></sup></p></div></li>
-<li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="13" r="8"/><path d="M12 13l4-3M7 13h1M16 13h1M12 8v1"/></svg><div><h3>Meter change included</h3><p>The work to coordinate your meter change is in the price.</p></div></li>
-<li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/></svg><div><h3>Solar analytics</h3><p>See what your roof makes and what your home uses.</p></div></li>
-<li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg><div><h3>After-sales support</h3><p>A dedicated team stays with you after the install.</p></div></li>
-</ul>
+<ol class="rows">
+<li><span class="rows-n" aria-hidden="true">01</span><div><h3>Custom design</h3><p>Your system is drawn for your roof and your bills.</p></div></li>
+<li><span class="rows-n" aria-hidden="true">02</span><div><h3>Accredited installers</h3><p>Installed by accredited electricians, to Clean Energy Council guidelines.</p></div></li>
+<li><span class="rows-n" aria-hidden="true">03</span><div><h3>Tier 1 products</h3><p>Panels with manufacturer warranties of up to 25 years.<sup class="fn"><a href="#notes" aria-label="Note 2">2</a></sup></p></div></li>
+<li><span class="rows-n" aria-hidden="true">04</span><div><h3>Meter change included</h3><p>The work to coordinate your meter change is in the price.</p></div></li>
+<li><span class="rows-n" aria-hidden="true">05</span><div><h3>Solar analytics</h3><p>See what your roof makes and what your home uses.</p></div></li>
+<li><span class="rows-n" aria-hidden="true">06</span><div><h3>After-sales support</h3><p>A dedicated team stays with you after the install.</p></div></li>
+</ol>
+<p class="why-more"><a class="more" href="why-solar-merchants/">Why Solar Merchants<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
 </div>
 </div>
 </section>
-<section class="band" aria-label="Solar Merchants in numbers">
-<dl class="wrap band-grid">
-<div><dt>3,000+</dt><dd>installations<sup class="fn"><a href="#notes" aria-label="Note 1">1</a></sup></dd></div>
-<div><dt>8</dt><dd>apartment buildings sharing one rooftop system<sup class="fn"><a href="#notes" aria-label="Note 1">1</a></sup></dd></div>
-<div><dt>223 kW</dt><dd>of shared apartment solar<sup class="fn"><a href="#notes" aria-label="Note 1">1</a></sup></dd></div>
-<div><dt>25 yrs</dt><dd>the longest manufacturer panel warranty<sup class="fn"><a href="#notes" aria-label="Note 2">2</a></sup></dd></div>
-</dl>
+<section class="sec steps" id="how">
+<div class="wrap">
+<p class="kicker">How it works</p>
+<h2>Four stages to your own power.</h2>
+<ol class="stage-list">
+<li><span class="stage-n" aria-hidden="true">1</span><h3>Consultation</h3><p>Send your postcode and a recent bill. We go through how you use power and look at the roof. It is free, with no obligation.<sup class="fn"><a href="#notes" aria-label="Note 1">1</a></sup></p></li>
+<li><span class="stage-n" aria-hidden="true">2</span><h3>Custom proposal</h3><p>We draw a system for your roof and your bills, then set it out in a written quote. You choose.</p></li>
+<li><span class="stage-n" aria-hidden="true">3</span><h3>Installation</h3><p>Accredited installers fit the system. Incentives, approvals and the meter change are coordinated for you.<sup class="fn"><a href="#notes" aria-label="Note 1">1</a></sup></p></li>
+<li><span class="stage-n" aria-hidden="true">4</span><h3>Ongoing support</h3><p>A dedicated after-sales team stays with you. Solar analytics show what the roof makes, and yearly maintenance packages are available.<sup class="fn"><a href="#notes" aria-label="Note 1">1</a></sup></p></li>
+</ol>
+<p class="why-more"><a class="more" href="our-process/">Our process<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+</div>
 </section>
-<section class="sec rebate" id="rebate">
+<section class="sec rebate tint" id="rebate">
 <div class="wrap rebate-grid">
 <div>
 <p class="kicker">Federal battery discount</p>
@@ -169,7 +280,7 @@
 </section>
 <section class="sec work" id="work">
 <div class="wrap work-head">
-<div><p class="kicker">Our work</p><h2>Roofs we have put to work.</h2></div>
+<div><p class="kicker">Projects</p><h2>Roofs we have put to work.</h2></div>
 <p class="work-btns" id="work-btns" hidden><button type="button" class="round" id="work-prev" aria-label="Earlier photos"><svg class="ic flip" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button type="button" class="round" id="work-next" aria-label="More photos"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></p>
 </div>
 <ul class="reel" id="reel" tabindex="0" aria-label="Photos of installations. Scroll sideways for more.">
@@ -180,41 +291,29 @@
 <li class=""><figure><img src="img/house-rural-s.webp" srcset="img/house-rural-s.webp 800w, img/house-rural.webp 1200w" sizes="(min-width: 900px) 40vw, 80vw" width="1200" height="900" alt="Rural home, long single roofline" loading="lazy" decoding="async"><figcaption>Rural home, long single roofline</figcaption></figure></li>
 <li class=""><figure><img src="img/tile-sky-s.webp" srcset="img/tile-sky-s.webp 800w, img/tile-sky.webp 1200w" sizes="(min-width: 900px) 40vw, 80vw" width="1200" height="900" alt="Panels on dark tiles" loading="lazy" decoding="async"><figcaption>Panels on dark tiles</figcaption></figure></li>
 </ul>
-<p class="wrap small">Photos from Solar Merchants installations.</p>
-</section>
-<section class="sec steps" id="how">
-<div class="wrap">
-<p class="kicker">How it works</p>
-<h2>Three steps to your own power.</h2>
-<ol class="steps-row">
-<li><span class="steps-n">1</span><h3>Get in touch</h3><p>Send your postcode and a recent bill. We propose options and you choose.</p></li>
-<li><span class="steps-n">2</span><h3>We take care of everything</h3><p>Design, incentives, approvals and installation are handled for you.</p></li>
-<li><span class="steps-n">3</span><h3>Switch on</h3><p>Your system starts working, with after-sales support behind it.</p></li>
-</ol>
-</div>
-</section>
-<section class="sec makers" aria-labelledby="makers-h">
-<div class="wrap">
-<h2 class="makers-h" id="makers-h">Battery makers we install</h2>
-<ul class="makers-row">
-<li>Tesla</li>
-<li>sonnen</li>
-<li>Enphase</li>
-<li>BYD</li>
-<li>Alpha-ESS</li>
-<li>LG Chem</li>
-<li>Allume SolShare</li>
-</ul>
+<div class="wrap stories">
+<p class="small">Photos from Solar Merchants installations. <a href="projects/">See the projects page</a>.</p>
 <div class="reviews">
 <p class="reviews-stars" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.9 6.6 19.8l1.1-6.1L3.2 9.4l6.1-.8z"/></svg><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.9 6.6 19.8l1.1-6.1L3.2 9.4l6.1-.8z"/></svg><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.9 6.6 19.8l1.1-6.1L3.2 9.4l6.1-.8z"/></svg><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.9 6.6 19.8l1.1-6.1L3.2 9.4l6.1-.8z"/></svg><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.9 6.6 19.8l1.1-6.1L3.2 9.4l6.1-.8z"/></svg></p>
 <div><p class="reviews-title">Google reviews appear here on the live site.</p>
 <p class="reviews-text">This sample shows none, because a review has to be real. The live page would load the rating and recent reviews from Solar Merchants’ Google profile.</p></div>
 </div>
+<div class="todo">
+<p class="todo-flag"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>To be supplied by Solar Merchants</p>
+<h3 class="todo-h">Customer stories</h3>
+<p>The client brief asks for two or three customer stories here. A story has to be real, so none is written.</p>
+<ul class="todo-list">
+<li>Two or three completed jobs, each with the customer’s permission</li>
+<li>A photograph of each</li>
+<li>A sentence from each customer, in their own words</li>
+</ul>
+<p class="todo-note">This panel is a placeholder on the design sample. Customers would not see it.</p>
+</div>
 </div>
 </section>
-<section class="sec faq" id="faq">
+<section class="sec faq tint" id="faq">
 <div class="wrap faq-grid">
-<div><p class="kicker">Questions</p><h2>Asked before every quote.</h2><p class="lead">Still unsure? Call <a href="tel:1800849005">1800 849 005</a>.</p></div>
+<div><p class="kicker">Questions</p><h2>Asked before every quote.</h2><p class="lead">Still unsure? Call <a href="tel:1800849005">1800 849 005</a>.</p><p class="why-more"><a class="more" href="faq/">All questions<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p></div>
 <div class="faq-list">
 <details class="faq-item">
 <summary><span class="faq-q">How do I know what size system I need?</span></summary>
@@ -232,18 +331,11 @@
 <summary><span class="faq-q">Can an apartment building get solar?</span></summary>
 <p>Yes. One rooftop system can be shared between units with SolShare. We are certified SolShare installers in Victoria and New South Wales.</p>
 </details>
-<details class="faq-item">
-<summary><span class="faq-q">Do you offer finance?</span></summary>
-<p>Finance is available. Ask for it on your quote and we will set out the terms in writing.</p>
-</details>
-<details class="faq-item">
-<summary><span class="faq-q">What happens after the install?</span></summary>
-<p>A dedicated after-sales team supports you, and yearly maintenance packages are available.</p>
-</details>
 </div>
 </div>
 </section>
 <section class="quote">
+<img class="quote-img" src="img/grey-tile-s.webp" srcset="img/grey-tile-s.webp 800w, img/grey-tile.webp 1200w" sizes="100vw" width="1200" height="675" alt="Solar panels on a grey tiled roof beside a green hill" loading="lazy" decoding="async">
 <div class="wrap quote-grid">
 <div class="quote-pitch">
 <p class="kicker">Free, written and without obligation</p>
@@ -253,7 +345,7 @@
 <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Incentives worked out for your install date</li>
 <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Finance available</li>
 </ul>
-<p class="quote-call">Prefer to talk? <a href="tel:1800849005">1800 849 005</a></p>
+<p class="quote-call">Prefer to talk? <a href="tel:1800849005" data-track="call">1800 849 005</a></p>
 </div>
 <div class="qf" id="quote">
 <h3 class="qf-title" id="quote-title">Get a free quote</h3>
@@ -301,8 +393,8 @@
 <input id="f-phone" name="phone" type="tel" autocomplete="tel" maxlength="20" aria-describedby="err-phone">
 <span class="err" id="err-phone"></span></p>
 </div>
-<button class="btn btn-main qf-send" type="submit">Request my quote</button>
-<p class="qf-note">Sample only. Nothing you type leaves this page.</p>
+<button class="btn btn-main qf-send" type="submit" data-track="quote-send">Request my quote</button>
+<p class="qf-note">Sample only. Nothing you type leaves this page.</p><p class="qf-privacy">On the live site your details would be used to prepare your quote. See the <a href="privacy/">privacy page</a>.</p>
 </form>
 <div class="qf-done" id="quote-done" tabindex="-1" hidden>
 <p class="qf-done-title">This is where the request would be sent.</p>
@@ -314,7 +406,37 @@
 </div>
 </section>
 </main>
-<footer class="foot">
+<footer class="foot"><nav class="wrap site-map" aria-label="All pages">
+<div><p class="site-map-h">Solutions</p><ul>
+<li><a href="residential-solar/">Residential solar</a></li>
+<li><a href="commercial-solar/">Commercial solar</a></li>
+<li><a href="apartment-solar/">Apartment solar</a></li>
+<li><a href="maintenance/">Maintenance and repairs</a></li>
+</ul></div>
+<div><p class="site-map-h">Products</p><ul>
+<li><a href="solar-panels/">Solar panels</a></li>
+<li><a href="solar-inverters/">Solar inverters</a></li>
+<li><a href="solar-batteries/">Solar batteries</a></li>
+<li><a href="ev-charging/">EV charging</a></li>
+<li><a href="solar-packages/">Solar packages</a></li>
+</ul></div>
+<div><p class="site-map-h">About</p><ul>
+<li><a href="about-us/">About us</a></li>
+<li><a href="why-solar-merchants/">Why Solar Merchants</a></li>
+<li><a href="our-process/">Our process</a></li>
+<li><a href="projects/">Projects</a></li>
+<li><a href="customer-reviews/">Customer reviews</a></li>
+</ul></div>
+<div><p class="site-map-h">Resources</p><ul>
+<li><a href="guides/">Guides and resources</a></li>
+<li><a href="faq/">Questions</a></li>
+</ul></div>
+<div><p class="site-map-h">Contact</p><ul>
+<li><a href="contact/">Contact</a></li>
+<li><a href="get-a-quote/">Get a quote</a></li>
+<li><a href="privacy/">Privacy</a></li>
+</ul></div>
+</nav>
 <div class="wrap foot-grid">
 <div class="foot-brand"><a class="logo" href="#top" aria-label="Solar Merchants, top of page">
 <img class="logo-l" src="img/logo-top.webp" width="664" height="355" alt="" loading="lazy">
@@ -335,6 +457,7 @@
 </div>
 <p class="wrap foot-base">Design sample by Kesar Technolab, December 2026. Not the live Solar Merchants site.</p>
 </footer>
+<script src="model.js" defer></script>
 <script src="app.js" defer></script>
 <script src="motion.js" defer></script>
 </body>

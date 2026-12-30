@@ -28,6 +28,16 @@
     $all('input[name="kind"]', form).forEach(function (r) { r.checked = (r.value === kind); });
   }
 
+  /* A link from another page can carry the kind of property and a postcode in the address.
+     Only the four listed kinds and exactly four digits pass. Anything else in the address is ignored. */
+  if (form) {
+    var asked = String(window.location.search);
+    var askedKind = /[?&]kind=(home|apartment|business|offgrid)(?:&|$)/.exec(asked);
+    if (askedKind) { setKind(askedKind[1]); }
+    var askedPost = /[?&]postcode=(\d{4})(?:&|$)/.exec(asked);
+    if (askedPost) { form.elements.postcode.value = askedPost[1]; }
+  }
+
   /* 3. Links and the short starter carry a choice down to the form. Only listed values and digits pass. */
   $all('a[data-kind]').forEach(function (a) {
     a.addEventListener('click', function () { setKind(a.getAttribute('data-kind')); });
