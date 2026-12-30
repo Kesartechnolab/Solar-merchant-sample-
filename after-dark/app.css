@@ -180,7 +180,9 @@ h2{font-size:clamp(2rem,4.6vw,3.4rem)}
 @media (min-width:1000px){
   .hero-img,.hero::before{height:100%}
   .hero::before{background:linear-gradient(90deg,rgba(10,13,18,.94) 0%,rgba(10,13,18,.74) 36%,rgba(10,13,18,.12) 66%,rgba(10,13,18,.3) 100%),linear-gradient(0deg,rgba(10,13,18,.9) 0%,rgba(10,13,18,0) 34%)}
-  .hero-in{padding-block:104px 72px}
+  .hero-in{padding-block:60px 36px}
+  .hero .stats-grid div{padding-block:24px}
+  .hero h1{font-size:clamp(3.4rem,6.2vw,5.2rem)}
 }
 /* Stats */
 .stats{border-block:1px solid var(--line);background:var(--panel)}
