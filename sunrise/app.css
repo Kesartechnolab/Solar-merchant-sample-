@@ -177,7 +177,8 @@ h2{font-size:var(--tf2)}
 .head-phone{display:inline-flex;align-items:center;gap:var(--s8);font-weight:800;text-decoration:none;padding:var(--s10);min-height:44px;margin-left:auto}
 .head .nav+.head-phone{margin-left:var(--s6)}
 .head-cta{min-height:44px;padding:var(--s10) var(--s18)}
-@media (max-width:999.98px){.head-phone span{display:none}.nav-btn{order:3}.head-phone{order:1}.head-cta{order:2}}
+/* Below the full menu, the phone, quote button and menu button sit at the right edge, not bunched beside the logo. */
+@media (max-width:999.98px){.head-phone span{display:none}.nav-btn{order:3}.head-phone{order:1}.head .nav+.head-phone{margin-left:auto}.head-cta{order:2}}
 @media (max-width:420px){.head-phone{display:none}.head-cta{margin-left:auto;padding:var(--s10) var(--s14);font-size:var(--t4)}.logo img{height:40px}}
 /* Hero */
 .hero{position:relative;isolation:isolate;min-height:clamp(540px,78vh,760px);display:flex;align-items:flex-start;color:#fff;overflow:hidden}
